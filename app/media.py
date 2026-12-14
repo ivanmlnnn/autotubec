@@ -3,7 +3,7 @@ import hashlib, json, re, shutil, subprocess, wave
 from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
-from . import render3d, voice
+from . import render3d, voice, landscape, director
 from .config import env
 from .engine import NodeError
 
@@ -88,10 +88,17 @@ def animate(ctx):
         raise NodeError("Naskah terlalu panjang (lebih dari 90 detik). Perpendek lalu jalankan ulang.", True)
     out = ctx.dir / "animation.mp4"
     mode = ctx.config.get("renderer", "auto")
+    if mode == "auto":
+        mode = "stickman" if ctx.input.get("style") == "stickman" else "landscape"
+    progress = lambda i, n: ctx.log(f"Adegan {i}/{n} selesai")
+    if mode == "landscape":
+        landscape.render(shots, durations, out, progress)
+        return {"renderer": "lanskap-3d", "file": out.name, "settings": [s["setting"] for s in shots]}
+    shots = [{**s, "setting": director.SIMPLE.get(s["setting"], s["setting"])} for s in shots]
     blender = shutil.which(env("BLENDER_BIN", "blender"))
     if mode == "blender" and not blender:
         raise NodeError("Blender tidak ditemukan (BLENDER_BIN)", True)
-    if blender and mode != "builtin":
+    if blender and mode == "blender":
         frames = ctx.dir / "frames"
         shutil.rmtree(frames, ignore_errors=True)
         frames.mkdir()
@@ -104,7 +111,7 @@ def animate(ctx):
              "-c:v", "libx264", "-pix_fmt", "yuv420p", out])
         shutil.rmtree(frames)
         return {"renderer": "blender", "file": out.name}
-    render3d.render(shots, durations, chars, out, lambda i, n: ctx.log(f"Adegan {i}/{n} selesai"))
+    render3d.render(shots, durations, chars, out, progress)
     return {"renderer": "builtin-3d", "file": out.name}
 
 

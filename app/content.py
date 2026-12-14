@@ -2,14 +2,14 @@
 import json, random, re
 import xml.etree.ElementTree as ET
 import requests
-from . import db
+from . import db, director
 from .config import env
 from .engine import NodeError
 
 CATEGORIES = ["Mitologi Indonesia", "Legenda dan sejarah", "Misteri dan fakta unik",
               "Tragedi alam", "Mitologi dunia", "Edukasi dan storytelling"]
 ACTIONS = ["idle", "walk", "run", "wave", "point", "jump", "think", "fight", "fall", "celebrate"]
-SETTINGS = ["forest", "mountain", "sea", "village", "volcano", "night"]
+SETTINGS = director.SETTINGS
 UA = {"User-Agent": "IVTECH-AutoTube/1.0"}
 
 
@@ -177,11 +177,15 @@ Format: {{"unsupported_claims": ["..."]}}""")
 
 def storyboard(ctx):
     shots = []
-    for i, s in enumerate(ctx.need("script")["scenes"]):
+    sc = ctx.need("script")
+    scenes = sc["scenes"]
+    places = director.direct([s["narration"] for s in scenes], [s.get("setting") for s in scenes],
+                             sc.get("title", ""), ctx.input.get("setting"))
+    for i, s in enumerate(scenes):
         words = len(s["narration"].split())
         shots.append({"index": i, "narration": s["narration"],
                       "action": s["action"] if s.get("action") in ACTIONS else ACTIONS[(i * 3 + 1) % len(ACTIONS)],
-                      "setting": s["setting"] if s.get("setting") in SETTINGS else SETTINGS[(i // 2) % len(SETTINGS)],
+                      "setting": places[i],
                       "camera": ["push", "orbit_left", "static", "orbit_right"][i % 4],
                       "estimate": round(max(1.5, words / 2.3 + 0.4), 2)})
     return {"shots": shots, "estimated_seconds": round(sum(s["estimate"] for s in shots), 1)}

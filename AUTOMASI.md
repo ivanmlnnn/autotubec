@@ -18,3 +18,15 @@ Kalau 10 naskah habis, run akan gagal sampai naskah baru ditambahkan.
 
 Catatan: jadwal GitHub bisa terlambat. Di repo publik, jadwal mati setelah 60 hari tanpa aktivitas,
 dan artifact bisa diunduh pengguna GitHub lain. Jangan taruh key di kode.
+
+## Membuat video dari cerita sendiri
+
+Actions > Produksi Shorts > **Run workflow**, lalu isi:
+
+- **Judul**
+- **Cerita**: 80-110 kata, tiap kalimat menjadi satu adegan. Latar dipilih dari kata di kalimat
+  (gunung api, laut, tsunami, danau, candi, desa, hutan, malam, laut dalam).
+- **Hook** (opsional), **Kategori**, **Latar** (paksa satu latar), **Gaya** (stickman bila diinginkan).
+
+Visualnya lanskap 3D bergaya ilustrasi yang dibuat dengan Python (bukan footage asli).
+Manusia dan hewan belum dimodelkan.

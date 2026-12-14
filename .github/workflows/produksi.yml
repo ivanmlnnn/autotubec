@@ -5,9 +5,24 @@ on:
     - cron: "0 10 * * *"   # 17:00 WIB
   workflow_dispatch:
     inputs:
-      topic: { description: "Topik (opsional)", required: false }
-      hook: { description: "Hook 3 detik (opsional)", required: false }
-      script: { description: "Naskah manual (opsional)", required: false }
+      title: { description: "Judul video", required: false }
+      script: { description: "Cerita (80-110 kata). Kosong = pakai naskah stok", required: false }
+      hook: { description: "Kalimat pembuka 3 detik (opsional)", required: false }
+      category:
+        description: "Kategori"
+        type: choice
+        default: otomatis
+        options: [otomatis, "Mitologi Indonesia", "Legenda dan sejarah", "Misteri dan fakta unik", "Tragedi alam", "Mitologi dunia", "Edukasi dan storytelling"]
+      setting:
+        description: "Latar (otomatis = per kalimat)"
+        type: choice
+        default: otomatis
+        options: [otomatis, volcano, mountain, sea, tsunami, lake, temple, village, forest, night, deep]
+      style:
+        description: "Gaya"
+        type: choice
+        default: otomatis
+        options: [otomatis, stickman]
 permissions:
   contents: read
 concurrency: produksi
@@ -43,7 +58,10 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          INPUT_TOPIC: ${{ inputs.topic }}
+          INPUT_TITLE: ${{ inputs.title }}
+          INPUT_CATEGORY: ${{ inputs.category }}
+          INPUT_SETTING: ${{ inputs.setting }}
+          INPUT_STYLE: ${{ inputs.style }}
           INPUT_HOOK: ${{ inputs.hook }}
           INPUT_SCRIPT: ${{ inputs.script }}
       - uses: actions/upload-artifact@v4

@@ -183,12 +183,13 @@ async function openRun(id) {
 function runForm() {
   const topic = h("input", { class: "full", placeholder: "Topik (opsional)" });
   const cat = h("select", { class: "full" }, h("option", { value: "" }, "Kategori acak"), S.categories.map(c => h("option", { value: c }, c)));
+  const look = h("select", { class: "full" }, [["", "Latar otomatis"], ["stickman", "Gaya stickman"]].map(([v, l]) => h("option", { value: v }, l)));
   const hook = h("input", { class: "full", placeholder: "Hook 3 detik pertama (opsional)" });
   const script = h("textarea", { rows: 4, placeholder: "Naskah manual (opsional; wajib bila LLM belum diatur). Isi 80-120 kata." });
-  return h("details", { class: "card" }, h("summary", {}, "Jalankan workflow ini"), topic, cat, hook, script,
+  return h("details", { class: "card" }, h("summary", {}, "Jalankan workflow ini"), topic, cat, look, hook, script,
     h("div", { class: "row" }, h("button", { class: "primary", onclick: act(async () => {
       if (dirty) return toast("Simpan workflow dulu");
-      const r = await api("/api/runs", "POST", { workflow_id: wf.id, topic: topic.value, category: cat.value, script: script.value, hook: hook.value });
+      const r = await api("/api/runs", "POST", { workflow_id: wf.id, topic: topic.value, category: cat.value, script: script.value, hook: hook.value, style: look.value });
       await openRun(r.id);
     }) }, "▶ Jalankan")));
 }

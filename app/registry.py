@@ -21,7 +21,7 @@ REGISTRY = {
     "voiceover": N(m.voiceover, "Voice Director", "shot list + kategori", "narration.wav",
                    {"voice": ["auto", *voice.VOICES], "style": "", "speed": "1.0"}),
     "animate": N(m.animate, "3D Animation", "shot + tokoh + durasi", "animation.mp4",
-                 {"renderer": ["auto", "blender", "builtin"], "samples": "16"}),
+                 {"renderer": ["auto", "landscape", "stickman", "blender"], "samples": "16"}),
     "subtitles": N(m.subtitles, "Subtitles", "narasi + durasi", "subtitles.ass"),
     "sfx": N(m.sfx, "Sound Effects", "durasi", "sfx.wav"),
     "music": N(m.music, "Background Music", "durasi", "music.wav"),

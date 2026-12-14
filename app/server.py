@@ -164,7 +164,7 @@ def create_app(start_workers=True):
     @auth
     def new_run():
         b = body()
-        limits = {"hook": 150, "topic": 200, "title": 100, "script": 3000, "category": 60, "description": 2000}
+        limits = {"hook": 150, "setting": 20, "style": 20, "topic": 200, "title": 100, "script": 3000, "category": 60, "description": 2000}
         run_input = {k: str(b[k]).strip()[:n] for k, n in limits.items() if b.get(k)}
         return jsonify(id=engine.create_run(int(b["workflow_id"]), run_input, REGISTRY))
 

@@ -69,10 +69,16 @@ def main():
     seed()
     for t in titles[-30:]:  # lets the idea node avoid repeating topics between runs
         db.x("INSERT INTO uploads(run_id,title,created) VALUES((SELECT COALESCE(MIN(run_id),0)-1 FROM uploads),?,0)", t)
-    run_input = {k: env("INPUT_" + k.upper()) for k in ("topic", "script", "hook", "category")}
+    run_input = {k: env("INPUT_" + k.upper()) for k in ("title", "topic", "script", "hook", "category", "setting", "style")}
     run_input = {k: v for k, v in run_input.items() if v}
     if not (run_input.get("topic") or run_input.get("script") or env("LLM_API_KEY")):
-        run_input = next_from_bank(titles)  # no API key needed
+        if run_input.get("title") or run_input.get("hook"):
+            raise RuntimeError("Isi juga kolom 'Cerita' (80-110 kata): tanpa API key naskah tidak bisa ditulis otomatis")
+        run_input = {**{k: v for k, v in run_input.items() if k in ("setting", "style")},
+                     **next_from_bank(titles)}  # no API key needed
+    for k in ("category", "setting", "style"):
+        if run_input.get(k) == "otomatis":
+            del run_input[k]
     run_input.setdefault("category", random.choice(content.CATEGORIES))
     rid, out = produce(run_input)
     vo = out["voiceover"]

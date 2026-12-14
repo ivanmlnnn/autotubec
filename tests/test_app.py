@@ -7,6 +7,7 @@ from app.registry import REGISTRY
 @pytest.fixture(autouse=True)
 def env(tmp_path, monkeypatch):
     monkeypatch.setenv("DATA_DIR", str(tmp_path))
+    monkeypatch.setenv("RENDER_SCALE", "0.25")
     monkeypatch.setenv("ADMIN_PASSWORD", "rahasia-panjang-123")
     for k in ("LLM_BASE_URL", "LLM_MODEL", "PIPER_MODEL", "GOOGLE_CLIENT_ID", "SECRET_KEY"):
         monkeypatch.delenv(k, raising=False)
@@ -259,3 +260,16 @@ def test_bank_needs_no_api_key():
     assert auto.next_from_bank([items[0]["title"]])["title"] == items[1]["title"]
     with pytest.raises(RuntimeError):
         auto.next_from_bank([i["title"] for i in items])
+
+
+def test_director_and_every_world_renders():
+    from app import director, landscape
+    assert director.direct(["Gunung itu meletus.", "Lalu tsunami datang.", "Semua hening."], [None] * 3) == \
+        ["volcano", "tsunami", "tsunami"]
+    assert director.direct(["Apa saja."], [None], forced="temple") == ["temple"]
+    assert set(director.SETTINGS) == set(landscape.WORLDS)
+    r = landscape.Renderer(90, 160)
+    frames = {s: r.frame(s, "push", .5, 1.0) for s in director.SETTINGS}
+    for name, f in frames.items():
+        assert f.shape == (160, 90, 3) and f.std() > 8, name
+        assert (r.frame(name, "orbit_left", .9, 3.0) != f).any(), name
