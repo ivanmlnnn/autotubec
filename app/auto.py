@@ -75,6 +75,12 @@ def main():
         run_input = next_from_bank(titles)  # no API key needed
     run_input.setdefault("category", random.choice(content.CATEGORIES))
     rid, out = produce(run_input)
+    vo = out["voiceover"]
+    if env("REQUIRE_VOICE") and not vo["narrated"]:
+        raise RuntimeError("Video tanpa suara: dubbing tidak aktif, hasil tidak dikirim")
+    # GitHub annotation: visible on the run page and through the API
+    print(f"::notice title=Hasil::{out['script']['title']} | dubbing={vo['engine']} | durasi={vo['seconds']}s | "
+          f"QC={'lolos' if out['qc']['passed'] else 'gagal'}")
     dest = Path(env("OUT_DIR", "out"))
     dest.mkdir(exist_ok=True)
     folder = data_dir() / "runs" / str(rid)

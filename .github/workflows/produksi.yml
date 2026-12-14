@@ -34,6 +34,7 @@ jobs:
         run: python -m app.auto
         env:
           DATA_DIR: data
+          REQUIRE_VOICE: "1"
           TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'piper' }}
           PIPER_MODEL: models/id_ID-news_tts-medium.onnx
           LLM_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
