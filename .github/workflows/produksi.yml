@@ -1,0 +1,49 @@
+name: Produksi Shorts
+on:
+  schedule:
+    - cron: "0 2 * * *"    # 09:00 WIB
+    - cron: "0 10 * * *"   # 17:00 WIB
+  workflow_dispatch:
+    inputs:
+      topic: { description: "Topik (opsional)", required: false }
+      hook: { description: "Hook 3 detik (opsional)", required: false }
+      script: { description: "Naskah manual (opsional)", required: false }
+permissions:
+  contents: read
+concurrency: produksi
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pasang alat
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q ffmpeg fonts-dejavu-core
+          pip install -q -r requirements.txt piper-tts
+          python -m piper.download_voices id_ID-news_tts-medium --data-dir models
+      - uses: actions/cache@v4
+        with:
+          path: data/history.json
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+      - name: Buat video
+        run: python -m app.auto
+        env:
+          DATA_DIR: data
+          TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'piper' }}
+          PIPER_MODEL: models/id_ID-news_tts-medium.onnx
+          LLM_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'gemini-3.8-flash' }}
+          LLM_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          INPUT_TOPIC: ${{ inputs.topic }}
+          INPUT_HOOK: ${{ inputs.hook }}
+          INPUT_SCRIPT: ${{ inputs.script }}
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: out/, retention-days: 7 }

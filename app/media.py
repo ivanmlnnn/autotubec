@@ -1,0 +1,245 @@
+"""Voiceover, animation, subtitles, SFX, music, final render, QC."""
+import hashlib, json, re, shutil, subprocess, wave
+from pathlib import Path
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from . import render3d, voice
+from .config import env
+from .engine import NodeError
+
+SR = 44100
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def run(cmd, **kw):
+    p = subprocess.run([str(c) for c in cmd], capture_output=True, text=True, **kw)
+    if p.returncode:
+        raise NodeError(f"{Path(str(cmd[0])).name} gagal: {p.stderr[-500:]}")
+    return p
+
+
+def probe(path):
+    return json.loads(run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", path]).stdout)
+
+
+def write_wav(path, samples):
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(SR)
+        w.writeframes((np.clip(samples, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def read_wav(path):
+    with wave.open(str(path), "rb") as w:
+        return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+
+
+def to_wav(src, dst, speed=1.0):
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vn", "-af", f"atempo={speed}", "-ar", SR, "-ac", 1,
+         "-sample_fmt", "s16", dst])
+
+
+def voiceover(ctx):
+    shots = ctx.need("storyboard")["shots"]
+    dub = ctx.dir / "dub.wav"
+    if dub.exists():  # the user's own recording wins over any TTS
+        audio = read_wav(dub)
+        total = len(audio) / SR
+        words = [len(s["narration"].split()) for s in shots]
+        durations = [total * w / sum(words) for w in words]
+        write_wav(ctx.dir / "narration.wav", audio)
+        return {"engine": "rekaman", "narrated": True, "durations": durations, "seconds": round(total, 2)}
+    engine = voice.engine_name()
+    name, style = voice.profile(ctx.need("script")["category"], ctx.config)
+    speed = max(.8, min(1.2, float(ctx.config.get("speed") or 1)))
+    if not engine:
+        ctx.log("Tidak ada TTS. Video dibuat TANPA suara: isi GEMINI_API_KEY atau unggah rekaman.", "warn")
+    parts, durations = [], []
+    for s in shots:
+        if engine:
+            raw = ctx.dir / f"tts_{voice.cache_key(engine, name, style, s['narration'])}_raw.wav"
+            wav = ctx.dir / f"tts_{s['index']}.wav"
+            if not raw.exists():  # cached so a retry does not spend quota again
+                tmp = raw.with_suffix(".part.wav")
+                if engine == "gemini":
+                    voice.gemini(s["narration"], name, style, tmp)
+                elif engine == "piper":
+                    run([shutil.which(env("PIPER_BIN", "piper")), "--model", env("PIPER_MODEL"), "--output_file", tmp],
+                        input=s["narration"])
+                else:
+                    run([shutil.which("espeak-ng"), "-v", "id", "-s", "150", "-w", tmp, "--", s["narration"]])
+                tmp.replace(raw)
+            to_wav(raw, wav, speed)
+            audio = np.concatenate([read_wav(wav), np.zeros(int(SR * .2))])
+        else:
+            audio = np.zeros(int(SR * s["estimate"]))
+        parts.append(audio)
+        durations.append(len(audio) / SR)
+    write_wav(ctx.dir / "narration.wav", np.concatenate(parts))
+    return {"engine": engine, "voice": name if engine == "gemini" else None, "narrated": bool(engine),
+            "durations": durations, "seconds": round(sum(durations), 2)}
+
+
+def animate(ctx):
+    shots, chars = ctx.need("storyboard")["shots"], ctx.need("character")["characters"]
+    durations = ctx.need("voiceover")["durations"]
+    if sum(durations) > 90:
+        raise NodeError("Naskah terlalu panjang (lebih dari 90 detik). Perpendek lalu jalankan ulang.", True)
+    out = ctx.dir / "animation.mp4"
+    mode = ctx.config.get("renderer", "auto")
+    blender = shutil.which(env("BLENDER_BIN", "blender"))
+    if mode == "blender" and not blender:
+        raise NodeError("Blender tidak ditemukan (BLENDER_BIN)", True)
+    if blender and mode != "builtin":
+        frames = ctx.dir / "frames"
+        shutil.rmtree(frames, ignore_errors=True)
+        frames.mkdir()
+        job = ctx.dir / "blender_job.json"
+        job.write_text(json.dumps({"shots": shots, "durations": durations, "characters": chars, "fps": 24,
+                                   "samples": int(float(ctx.config.get("samples", 16))), "app_root": str(ROOT)}))
+        run([blender, "-b", "--factory-startup", "--python-exit-code", "1", "-P", ROOT / "blender/stickman.py",
+             "--", job, frames])
+        run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", 24, "-i", frames / "%06d.png",
+             "-c:v", "libx264", "-pix_fmt", "yuv420p", out])
+        shutil.rmtree(frames)
+        return {"renderer": "blender", "file": out.name}
+    render3d.render(shots, durations, chars, out, lambda i, n: ctx.log(f"Adegan {i}/{n} selesai"))
+    return {"renderer": "builtin-3d", "file": out.name}
+
+
+def _ts(t):
+    cs = int(round(t * 100))
+    return f"{cs // 360000}:{cs // 6000 % 60:02d}:{cs // 100 % 60:02d}.{cs % 100:02d}"
+
+
+ASS_HEAD = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
+Style: S,DejaVu Sans,72,&H00FFFFFF,&H00101010,&H80000000,-1,1,6,2,2,80,80,430
+
+[Events]
+Format: Layer, Start, End, Style, Text
+"""
+
+
+def subtitles(ctx):
+    shots, durations = ctx.need("storyboard")["shots"], ctx.need("voiceover")["durations"]
+    lines, t = [], 0.0
+    for s, dur in zip(shots, durations):
+        words = re.sub(r"[{}\\]", "", s["narration"]).split()
+        chunks = [words[i:i + 4] for i in range(0, len(words), 4)]
+        total = sum(len(" ".join(c)) for c in chunks) or 1
+        for c in chunks:
+            d = dur * len(" ".join(c)) / total
+            lines.append(f"Dialogue: 0,{_ts(t)},{_ts(t + d)},S,{' '.join(c)}")
+            t += d
+    (ctx.dir / "subtitles.ass").write_text(ASS_HEAD + "\n".join(lines) + "\n", encoding="utf-8")
+    return {"file": "subtitles.ass", "cues": len(lines)}
+
+
+def sfx(ctx):
+    durations = ctx.need("voiceover")["durations"]
+    track = np.zeros(int(SR * sum(durations)) + 1)
+    rng, t = np.random.default_rng(ctx.run_id), 0.0
+    for i, d in enumerate(durations):
+        n = int(SR * .35)
+        x = np.linspace(0, 1, n)
+        if i == 0:  # hook impact
+            fx = np.sin(2 * np.pi * (110 - 60 * x) * x * .35) * np.exp(-5 * x) * .8
+        else:  # whoosh
+            fx = np.convolve(rng.uniform(-1, 1, n), np.ones(12) / 12, "same") * np.sin(np.pi * x) ** 2 * .5
+        start = int(SR * t)
+        end = min(len(track), start + n)
+        track[start:end] += fx[:end - start]
+        t += d
+    write_wav(ctx.dir / "sfx.wav", track)
+    return {"file": "sfx.wav", "source": "disintesis lokal"}
+
+
+def music(ctx):
+    n = int(SR * sum(ctx.need("voiceover")["durations"])) + 1
+    chords = [(220, 261.6, 329.6), (174.6, 220, 261.6), (196, 246.9, 293.7), (164.8, 196, 246.9)]
+    out = np.zeros(n)
+    bar = SR * 4
+    for k, start in enumerate(range(0, n, bar)):
+        size = min(bar, n - start)
+        ts = np.arange(size) / SR
+        fade = np.minimum(1, ts / .6) * np.clip((size / SR - ts) / .6, 0, 1)
+        out[start:start + size] = sum(np.sin(2 * np.pi * f * ts) for f in chords[k % 4]) / 3 * fade
+    write_wav(ctx.dir / "music.wav", out * .35)
+    return {"file": "music.wav", "source": "disintesis lokal (orisinal)"}
+
+
+def render(ctx):
+    for name in ("animate", "subtitles", "sfx", "music"):
+        ctx.need(name)
+    vo = ctx.need("voiceover")
+    total = sum(vo["durations"])
+    if vo["narrated"]:
+        mix = ("[1:a]asplit=2[v][key];[3:a][key]sidechaincompress=threshold=0.03:ratio=6[m];"
+               "[v][2:a][m]amix=inputs=3:duration=first:normalize=0,")
+    else:
+        mix = "[1:a]anullsink;[2:a][3:a]amix=inputs=2:duration=longest:normalize=0,"
+    mix += "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]"
+    out = ctx.dir / "final.mp4"
+    # relative filenames with cwd: the ass filter cannot take arbitrary paths safely
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", "animation.mp4", "-i", "narration.wav", "-i", "sfx.wav",
+         "-i", "music.wav", "-filter_complex",
+         "[0:v]scale=1080:1920:flags=lanczos,fps=30,ass=subtitles.ass[vout];" + mix,
+         "-map", "[vout]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p",
+         "-c:a", "aac", "-b:a", "160k", "-t", f"{total:.3f}", "-movflags", "+faststart", out.name], cwd=ctx.dir)
+    make_thumbnail(out, ctx.need("script")["title"], ctx.dir / "thumbnail.jpg")
+    return {"file": out.name, "sha256": hashlib.sha256(out.read_bytes()).hexdigest()}
+
+
+def make_thumbnail(video, title, out):
+    frame = out.with_name("frame.png")
+    run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "0.5", "-i", video, "-frames:v", "1", "-vf", "scale=720:1280", frame])
+    img = Image.open(frame).convert("RGB")
+    d = ImageDraw.Draw(img)
+    try:
+        font = ImageFont.truetype(env("FONT_BOLD", "DejaVuSans-Bold.ttf"), 64)
+    except OSError:
+        font = ImageFont.load_default(64)
+    lines, cur = [], ""
+    for w in title.split():
+        if cur and d.textlength(f"{cur} {w}", font=font) > 640:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = f"{cur} {w}".strip()
+    for i, line in enumerate((lines + [cur])[:4]):
+        d.text((360, 130 + i * 78), line, font=font, anchor="mm", fill=(255, 230, 60), stroke_width=6, stroke_fill=(0, 0, 0))
+    img.save(out, quality=90)
+    frame.unlink()
+
+
+GREETING = re.compile(r"\W*(halo|hai|hello|selamat|assalamu|di video ini|kali ini|welcome)\b", re.I)
+
+
+def qc(ctx):
+    r = ctx.need("render")
+    info = probe(ctx.dir / r["file"])
+    v = next(s for s in info["streams"] if s["codec_type"] == "video")
+    dur = float(info["format"]["duration"])
+    sc, vo = ctx.need("script"), ctx.need("voiceover")
+    hook = sc["scenes"][0]["narration"]
+    checks = [
+        ("Resolusi 1080x1920", v["width"] == 1080 and v["height"] == 1920, True),
+        (f"Durasi 30-60 detik ({dur:.1f}s)", 30 <= dur <= 60.5, True),
+        ("Ada audio", any(s["codec_type"] == "audio" for s in info["streams"]), True),
+        (f"Dubbing Indonesia ({vo['engine'] or 'tidak ada suara'})", vo["engine"] in ("gemini", "piper", "rekaman"), True),
+        ("Pembuka tanpa salam/perkenalan", not GREETING.match(hook), False),
+        ("Subtitle terpasang", ctx.need("subtitles")["cues"] > 0, True),
+        (f"Hook singkat ({len(hook.split())} kata)", len(hook.split()) <= 10, False),
+        ("Sumber fakta tersedia", ctx.need("factcheck")["verified_sources"], False),
+        ("Klaim diperiksa terhadap sumber", sc["claims_checked"] and not sc["unsupported_claims"], False),
+    ]
+    out = [{"check": n, "ok": bool(ok), "critical": c} for n, ok, c in checks]
+    return {"checks": out, "passed": all(x["ok"] for x in out if x["critical"]),
+            "unsupported_claims": sc["unsupported_claims"]}
