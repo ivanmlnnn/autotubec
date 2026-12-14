@@ -76,14 +76,11 @@ def background(setting):
     return img
 
 
-def scenery(d, cam, setting, seed):
+def scenery(d, cam, setting, seed, t=0.0):
     rng = random.Random(seed)
     ground = GROUND[setting]
-    corners = [cam.project(p) for p in [(-9, 0, -9), (9, 0, -9), (9, 0, 2.5), (-9, 0, 2.5)]]
+    corners = [cam.project(p) for p in [(-9, 0, -9), (9, 0, -9), (9, 0, 3.6), (-9, 0, 3.6)]]
     d.polygon([(c[0], c[1]) for c in corners], fill=ground)
-    if setting == "night":
-        for _ in range(60):
-            d.point((rng.randrange(W), rng.randrange(H // 3)), fill=(230, 230, 255))
     props = sorted([(rng.choice([-1, 1]) * rng.uniform(1.2, 4), rng.uniform(-7, -1)) for _ in range(9)], key=lambda p: p[1])
     for px, pz in props:
         bx, by, f, _ = cam.project((px, 0, pz))
@@ -100,7 +97,43 @@ def scenery(d, cam, setting, seed):
             if setting == "volcano":
                 d.polygon([(bx - f * .2, by - f * 1.17), (bx, by - f * 1.5), (bx + f * .2, by - f * 1.17)], fill=(255, 110, 30))
         else:
-            d.arc([bx - f * .6, by - f * .15, bx + f * .6, by + f * .15], 180, 360, fill=(190, 230, 240), width=3)
+            d.arc([bx - f * .6, by - f * .15 + 3 * math.sin(t * 2 + px), bx + f * .6, by + f * .15], 180, 360,
+                  fill=(190, 230, 240), width=3)
+
+
+def effects(d, setting, seed, t):
+    """Moving atmosphere: eruption smoke and embers, waves, twinkling stars, drifting leaves."""
+    rng = random.Random(seed * 31)
+    if setting == "volcano":
+        cx, top = W * .5, H * .30
+        d.polygon([(cx - 250, H * .52), (cx - 45, top), (cx + 45, top), (cx + 250, H * .52)], fill=(48, 22, 24))
+        for i in range(14):
+            k = (t * .35 + i / 14) % 1
+            r, x, y = 16 + 55 * k, cx + math.sin(i * 2.1 + t) * 40 * k, top - 230 * k
+            g = int(55 + 50 * k)
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(g, g - 12, g - 10))
+        for i in range(40):
+            k = (t * rng.uniform(.5, 1.2) + rng.random()) % 1
+            x, y = cx + rng.uniform(-170, 170) * k, top - 210 * k + 260 * k * k
+            d.ellipse([x - 3, y - 3, x + 3, y + 3], fill=(255, rng.randrange(90, 200), 30))
+        d.line([(cx - 4, top), (cx - 40, H * .42), (cx - 30, H * .52)], fill=(255, 110, 30), width=7)
+    elif setting == "sea":
+        d.ellipse([W * .66, H * .12, W * .66 + 90, H * .12 + 90], fill=(255, 225, 160))
+        for row in range(6):
+            y0, amp = H * .46 + row * 24, 4 + row * 2.5
+            pts = [(x, y0 + amp * math.sin(x / (28 + row * 6) + t * (2 + row * .3) + row)) for x in range(0, W + 12, 12)]
+            d.line(pts, fill=(110 + row * 18, 190 + row * 8, 220), width=2 + row // 2)
+    elif setting == "night":
+        d.ellipse([W * .14, H * .10, W * .14 + 80, H * .10 + 80], fill=(236, 236, 214))
+        for i in range(90):
+            x, y = rng.randrange(W), rng.randrange(H // 2)
+            r = 1 + (math.sin(t * 3 + i) > .6)
+            d.ellipse([x - r, y - r, x + r, y + r], fill=(230, 230, 255))
+    elif setting in ("forest", "village"):
+        for i in range(18):
+            k = (t * .12 + rng.random()) % 1
+            x, y = (rng.random() * W + math.sin(t * 2 + i) * 25) % W, H * .1 + k * H * .55
+            d.ellipse([x - 4, y - 2, x + 4, y + 2], fill=(210, 180, 90))
 
 
 def stickman(d, cam, J, color, accessory):
@@ -152,10 +185,14 @@ def render(shots, durations, characters, out_path, progress=None):
             for i in range(total):
                 k, t = i / total, i / FPS
                 yaw = {"orbit_left": -.35 + .5 * k, "orbit_right": .35 - .5 * k}.get(shot["camera"], 0)
-                cam = Camera(yaw, 4.6 - (1.1 * k if shot["camera"] == "push" else 0))
+                dist = 4.6 - (1.1 * k if shot["camera"] == "push" else 0)
+                if shot["index"] == 0:  # hook: start close, snap back within the first second
+                    dist = 4.4 - 1.8 * max(0, 1 - t * 1.6) ** 2
+                cam = Camera(yaw, dist)
                 img = bg.copy()
                 d = ImageDraw.Draw(img)
-                scenery(d, cam, shot["setting"], shot["index"] + 7)
+                effects(d, shot["setting"], shot["index"] + 7, t)
+                scenery(d, cam, shot["setting"], shot["index"] + 7, t)
                 stickman(d, cam, joints(shot["action"], t), tuple(ch["color"]), ch["accessory"])
                 proc.stdin.write(img.tobytes())
             written += total

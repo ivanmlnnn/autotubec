@@ -137,7 +137,11 @@ Format: {{"hooks":[{{"text":"...","style":"...","scores":{{"curiosity":8}}}}]}}"
 def script(ctx):
     ide, facts = ctx.need("idea"), ctx.need("factcheck")
     hook, hooks = str(ctx.input.get("hook") or "").strip(), []
-    if manual_script(ctx):
+    if ctx.input.get("scenes"):  # hand-written script from content/naskah.json
+        out = {"scenes": [{"narration": n, "action": a, "setting": s} for n, a, s in ctx.input["scenes"]],
+               "description": ide["title"] + " #shorts", "tags": ["shorts", ide["category"]],
+               "claims_checked": False, "unsupported_claims": []}
+    elif manual_script(ctx):
         parts = [p.strip() for p in re.split(r"(?<=[.!?])\s+|\n+", manual_script(ctx)) if p.strip()]
         if hook and parts[:1] != [hook]:
             parts.insert(0, hook)
@@ -186,4 +190,6 @@ def storyboard(ctx):
 def character(ctx):
     rng = random.Random(ctx.run_id)
     color = rng.choice([[255, 209, 102], [239, 71, 111], [6, 214, 160], [120, 190, 255]])
-    return {"characters": [{"name": "Tokoh", "color": color, "accessory": rng.choice(["ikat_kepala", "caping", "mahkota"])}]}
+    mythic = str(ctx.outputs().get("script", {}).get("category", "")).startswith("Mitologi")
+    hat = "mahkota" if mythic else rng.choice(["ikat_kepala", "caping"])
+    return {"characters": [{"name": "Tokoh", "color": color, "accessory": hat}]}

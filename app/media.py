@@ -121,6 +121,7 @@ PlayResY: 1920
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
 Style: S,DejaVu Sans,72,&H00FFFFFF,&H00101010,&H80000000,-1,1,6,2,2,80,80,430
+Style: Hook,DejaVu Sans,96,&H0000E6FF,&H00101010,&H80000000,-1,1,8,3,8,70,70,260
 
 [Events]
 Format: Layer, Start, End, Style, Text
@@ -130,13 +131,13 @@ Format: Layer, Start, End, Style, Text
 def subtitles(ctx):
     shots, durations = ctx.need("storyboard")["shots"], ctx.need("voiceover")["durations"]
     lines, t = [], 0.0
-    for s, dur in zip(shots, durations):
+    for index, (s, dur) in enumerate(zip(shots, durations)):
         words = re.sub(r"[{}\\]", "", s["narration"]).split()
         chunks = [words[i:i + 4] for i in range(0, len(words), 4)]
         total = sum(len(" ".join(c)) for c in chunks) or 1
         for c in chunks:
             d = dur * len(" ".join(c)) / total
-            lines.append(f"Dialogue: 0,{_ts(t)},{_ts(t + d)},S,{' '.join(c)}")
+            lines.append(f"Dialogue: 0,{_ts(t)},{_ts(t + d)},{'Hook' if index == 0 else 'S'},{' '.join(c)}")
             t += d
     (ctx.dir / "subtitles.ass").write_text(ASS_HEAD + "\n".join(lines) + "\n", encoding="utf-8")
     return {"file": "subtitles.ass", "cues": len(lines)}

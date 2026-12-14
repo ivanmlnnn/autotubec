@@ -1,0 +1,617 @@
+[
+ {
+  "id": "krakatau",
+  "title": "Ledakan Krakatau yang Mengguncang Dunia",
+  "category": "Tragedi alam",
+  "scenes": [
+   [
+    "Ledakan ini terdengar ribuan kilometer jauhnya.",
+    "fall",
+    "volcano"
+   ],
+   [
+    "Tahun 1883, Krakatau di Selat Sunda meletus dengan dahsyat.",
+    "point",
+    "volcano"
+   ],
+   [
+    "Suaranya sampai ke Pulau Rodrigues di tengah Samudra Hindia.",
+    "think",
+    "sea"
+   ],
+   [
+    "Lalu datang ancaman yang lebih mematikan.",
+    "idle",
+    "night"
+   ],
+   [
+    "Tsunami raksasa menyapu pesisir Banten dan Lampung.",
+    "run",
+    "sea"
+   ],
+   [
+    "Puluhan ribu orang kehilangan nyawa.",
+    "think",
+    "village"
+   ],
+   [
+    "Abunya naik tinggi, menyebar ke langit dunia, dan suhu bumi sempat turun.",
+    "point",
+    "night"
+   ],
+   [
+    "Puluhan tahun kemudian, sebuah gunung baru muncul dari laut.",
+    "jump",
+    "sea"
+   ],
+   [
+    "Namanya Anak Krakatau, dan ia masih aktif sampai sekarang.",
+    "wave",
+    "volcano"
+   ],
+   [
+    "Alam yang tampak tenang tetap harus kita pantau dengan waspada.",
+    "think",
+    "sea"
+   ],
+   [
+    "Kamu tahu gunung itu masih terus tumbuh?",
+    "point",
+    "volcano"
+   ]
+  ]
+ },
+ {
+  "id": "tambora",
+  "title": "Gunung yang Menghapus Musim Panas",
+  "category": "Tragedi alam",
+  "scenes": [
+   [
+    "Sebuah gunung Indonesia pernah menghapus musim panas.",
+    "point",
+    "volcano"
+   ],
+   [
+    "Namanya Tambora, berdiri di Pulau Sumbawa.",
+    "wave",
+    "mountain"
+   ],
+   [
+    "Pada April 1815, gunung itu meledak luar biasa hebat.",
+    "fall",
+    "volcano"
+   ],
+   [
+    "Puncaknya runtuh dan meninggalkan kaldera raksasa.",
+    "think",
+    "mountain"
+   ],
+   [
+    "Puluhan ribu orang meninggal, banyak karena kelaparan sesudahnya.",
+    "idle",
+    "village"
+   ],
+   [
+    "Abu dan gas belerang naik sangat tinggi, lalu menghalangi sinar matahari.",
+    "point",
+    "night"
+   ],
+   [
+    "Setahun kemudian, Eropa dan Amerika Utara mengalami cuaca kacau.",
+    "run",
+    "mountain"
+   ],
+   [
+    "Salju turun di bulan Juni dan panen gagal.",
+    "think",
+    "village"
+   ],
+   [
+    "Tahun 1816 pun dikenal sebagai tahun tanpa musim panas.",
+    "point",
+    "night"
+   ],
+   [
+    "Satu letusan di Indonesia terasa sampai ke belahan bumi lain.",
+    "point",
+    "volcano"
+   ]
+  ]
+ },
+ {
+  "id": "nyiroro",
+  "title": "Kenapa Baju Hijau Ditakuti di Pantai Selatan",
+  "category": "Mitologi Indonesia",
+  "scenes": [
+   [
+    "Jangan pakai baju hijau di pantai ini.",
+    "point",
+    "sea"
+   ],
+   [
+    "Begitu pesan yang sering terdengar di pesisir selatan Jawa.",
+    "think",
+    "village"
+   ],
+   [
+    "Menurut legenda, laut selatan dikuasai Nyi Roro Kidul.",
+    "wave",
+    "sea"
+   ],
+   [
+    "Ia digambarkan sebagai ratu cantik dengan istana di dasar samudra.",
+    "celebrate",
+    "night"
+   ],
+   [
+    "Warna hijau dipercaya sebagai warna kesukaannya.",
+    "idle",
+    "sea"
+   ],
+   [
+    "Konon, siapa pun yang memakainya bisa ditarik ombak.",
+    "fall",
+    "sea"
+   ],
+   [
+    "Itu cerita rakyat, bukan fakta yang terbukti.",
+    "think",
+    "night"
+   ],
+   [
+    "Bahaya nyata di sana adalah ombak besar dan arus balik yang kuat.",
+    "run",
+    "sea"
+   ],
+   [
+    "Jadi apa pun warna bajumu, jangan remehkan laut.",
+    "point",
+    "sea"
+   ],
+   [
+    "Patuhi selalu rambu dan petugas pantai.",
+    "wave",
+    "sea"
+   ]
+  ]
+ },
+ {
+  "id": "toba",
+  "title": "Danau Indah Bekas Letusan Raksasa",
+  "category": "Misteri dan fakta unik",
+  "scenes": [
+   [
+    "Danau tenang ini lahir dari bencana raksasa.",
+    "point",
+    "mountain"
+   ],
+   [
+    "Danau Toba di Sumatra Utara tampak begitu damai.",
+    "wave",
+    "sea"
+   ],
+   [
+    "Padahal cekungannya adalah kaldera gunung api super.",
+    "think",
+    "volcano"
+   ],
+   [
+    "Letusan terbesarnya terjadi sekitar tujuh puluh empat ribu tahun lalu.",
+    "fall",
+    "volcano"
+   ],
+   [
+    "Abunya ditemukan sampai ke India.",
+    "point",
+    "night"
+   ],
+   [
+    "Sebagian ilmuwan menduga manusia purba nyaris punah karenanya.",
+    "think",
+    "night"
+   ],
+   [
+    "Tetapi penelitian lain membantah dugaan itu, dan perdebatannya belum selesai.",
+    "idle",
+    "forest"
+   ],
+   [
+    "Di tengah danau kini berdiri Pulau Samosir yang luas.",
+    "walk",
+    "mountain"
+   ],
+   [
+    "Tempat seindah ini menyimpan sejarah yang sangat dahsyat.",
+    "celebrate",
+    "mountain"
+   ],
+   [
+    "Kalau berkunjung, ingatlah cerita besar di bawah airnya.",
+    "wave",
+    "sea"
+   ],
+   [
+    "Alam bisa sangat indah sekaligus sangat kuat.",
+    "point",
+    "mountain"
+   ]
+  ]
+ },
+ {
+  "id": "borobudur",
+  "title": "Candi Raksasa yang Lama Tersembunyi",
+  "category": "Legenda dan sejarah",
+  "scenes": [
+   [
+    "Bangunan sebesar ini pernah terlupakan.",
+    "think",
+    "forest"
+   ],
+   [
+    "Borobudur dibangun sekitar abad ke delapan dan sembilan di Jawa Tengah.",
+    "point",
+    "mountain"
+   ],
+   [
+    "Jutaan balok batu disusun menjadi candi Buddha raksasa.",
+    "walk",
+    "village"
+   ],
+   [
+    "Dindingnya dipenuhi ribuan panel relief yang bercerita.",
+    "wave",
+    "village"
+   ],
+   [
+    "Berabad kemudian, candi ini terbengkalai.",
+    "idle",
+    "night"
+   ],
+   [
+    "Abu vulkanik dan tumbuhan liar menutupi sebagian tubuhnya.",
+    "fall",
+    "volcano"
+   ],
+   [
+    "Pada 1814, Raffles mendapat kabar lalu memerintahkan pembersihan.",
+    "run",
+    "forest"
+   ],
+   [
+    "Kini Borobudur diakui sebagai Warisan Dunia.",
+    "celebrate",
+    "mountain"
+   ],
+   [
+    "Bayangkan, berapa banyak rahasia lain yang masih tertutup tanah?",
+    "think",
+    "forest"
+   ],
+   [
+    "Setiap batunya adalah bukti kemampuan luar biasa leluhur kita.",
+    "point",
+    "village"
+   ],
+   [
+    "Sudahkah kamu melihatnya langsung?",
+    "wave",
+    "mountain"
+   ]
+  ]
+ },
+ {
+  "id": "komodo",
+  "title": "Naga Sungguhan Ada di Indonesia",
+  "category": "Edukasi dan storytelling",
+  "scenes": [
+   [
+    "Naga sungguhan hidup di Indonesia.",
+    "point",
+    "forest"
+   ],
+   [
+    "Namanya komodo, kadal terbesar yang masih hidup.",
+    "wave",
+    "forest"
+   ],
+   [
+    "Panjang tubuhnya bisa mencapai sekitar tiga meter.",
+    "walk",
+    "mountain"
+   ],
+   [
+    "Lidah bercabangnya membantu mencium mangsa dari jauh.",
+    "think",
+    "forest"
+   ],
+   [
+    "Gigitannya bukan sekadar luka biasa.",
+    "fight",
+    "forest"
+   ],
+   [
+    "Peneliti menemukan kelenjar racun di rahangnya.",
+    "point",
+    "night"
+   ],
+   [
+    "Racun itu membuat darah mangsa sulit membeku.",
+    "fall",
+    "forest"
+   ],
+   [
+    "Meski tampak lambat, komodo bisa berlari cepat dalam jarak pendek.",
+    "run",
+    "mountain"
+   ],
+   [
+    "Jadi kalau bertemu, kagumi saja dari jarak aman.",
+    "wave",
+    "sea"
+   ],
+   [
+    "Di alam liar, hewan ini hanya ada di beberapa pulau di Nusa Tenggara Timur.",
+    "point",
+    "mountain"
+   ],
+   [
+    "Karena itu, habitatnya harus kita jaga bersama.",
+    "think",
+    "forest"
+   ]
+  ]
+ },
+ {
+  "id": "atlantis",
+  "title": "Atlantis Hilang atau Tidak Pernah Ada",
+  "category": "Mitologi dunia",
+  "scenes": [
+   [
+    "Kota hilang ini mungkin tidak pernah ada.",
+    "think",
+    "sea"
+   ],
+   [
+    "Namanya Atlantis, pulau megah yang katanya tenggelam.",
+    "point",
+    "sea"
+   ],
+   [
+    "Sumber tertua yang kita kenal adalah tulisan filsuf Yunani, Plato.",
+    "walk",
+    "village"
+   ],
+   [
+    "Ia menggambarkan bangsa kuat yang menjadi sombong.",
+    "celebrate",
+    "village"
+   ],
+   [
+    "Lalu dalam satu hari dan malam, pulau itu ditelan laut.",
+    "fall",
+    "sea"
+   ],
+   [
+    "Banyak orang sudah mencarinya di berbagai tempat.",
+    "run",
+    "mountain"
+   ],
+   [
+    "Sampai sekarang tidak ada bukti arkeologi yang meyakinkan.",
+    "idle",
+    "night"
+   ],
+   [
+    "Banyak ahli menilai kisah itu adalah perumpamaan moral.",
+    "think",
+    "forest"
+   ],
+   [
+    "Tetapi justru misteri itulah yang membuatnya terus hidup.",
+    "wave",
+    "sea"
+   ],
+   [
+    "Menurutmu, cerita itu sejarah atau hanya pelajaran?",
+    "think",
+    "sea"
+   ],
+   [
+    "Sejauh ini, jawabannya condong ke pelajaran.",
+    "point",
+    "night"
+   ]
+  ]
+ },
+ {
+  "id": "malin",
+  "title": "Anak yang Menjadi Batu",
+  "category": "Mitologi Indonesia",
+  "scenes": [
+   [
+    "Satu kalimat ibu mengubah anaknya menjadi batu.",
+    "point",
+    "sea"
+   ],
+   [
+    "Ini legenda Malin Kundang dari Sumatra Barat.",
+    "wave",
+    "village"
+   ],
+   [
+    "Malin pergi merantau demi mengubah nasib keluarga.",
+    "walk",
+    "sea"
+   ],
+   [
+    "Bertahun kemudian, ia pulang sebagai saudagar kaya.",
+    "celebrate",
+    "village"
+   ],
+   [
+    "Ibunya berlari menyambut dengan penuh rindu.",
+    "run",
+    "village"
+   ],
+   [
+    "Namun Malin malu dan menolak mengakuinya.",
+    "fight",
+    "sea"
+   ],
+   [
+    "Hati ibunya hancur, lalu ia berdoa.",
+    "think",
+    "night"
+   ],
+   [
+    "Badai datang, dan menurut cerita, Malin membatu di pantai.",
+    "fall",
+    "sea"
+   ],
+   [
+    "Legenda ini mengingatkan, jangan pernah malu pada orang tuamu.",
+    "idle",
+    "night"
+   ],
+   [
+    "Sampai kini, orang menunjuk sebuah batu di Pantai Air Manis.",
+    "point",
+    "sea"
+   ],
+   [
+    "Benar atau tidak, pesannya tetap terasa dekat.",
+    "think",
+    "village"
+   ]
+  ]
+ },
+ {
+  "id": "palung",
+  "title": "Tempat Terdalam di Bumi",
+  "category": "Misteri dan fakta unik",
+  "scenes": [
+   [
+    "Gunung Everest bisa tenggelam di sini.",
+    "point",
+    "sea"
+   ],
+   [
+    "Namanya Palung Mariana, di Samudra Pasifik.",
+    "wave",
+    "sea"
+   ],
+   [
+    "Titik terdalamnya hampir sebelas kilometer.",
+    "fall",
+    "night"
+   ],
+   [
+    "Sinar matahari sama sekali tidak sampai ke dasar.",
+    "think",
+    "night"
+   ],
+   [
+    "Tekanannya lebih dari seribu kali tekanan udara di permukaan.",
+    "fight",
+    "night"
+   ],
+   [
+    "Airnya dingin, hanya sedikit di atas titik beku.",
+    "idle",
+    "sea"
+   ],
+   [
+    "Tetapi kehidupan tetap ada di sana.",
+    "jump",
+    "sea"
+   ],
+   [
+    "Ada organisme kecil yang mampu bertahan dalam gelap total.",
+    "walk",
+    "night"
+   ],
+   [
+    "Laut dalam masih menyimpan banyak hal yang belum kita lihat.",
+    "point",
+    "sea"
+   ],
+   [
+    "Manusia baru beberapa kali turun sampai ke titik terdalam itu.",
+    "walk",
+    "night"
+   ],
+   [
+    "Berani ikut menyelam?",
+    "wave",
+    "sea"
+   ]
+  ]
+ },
+ {
+  "id": "medusa",
+  "title": "Tatapan yang Mengubah Manusia Jadi Batu",
+  "category": "Mitologi dunia",
+  "scenes": [
+   [
+    "Jangan pernah menatap matanya.",
+    "point",
+    "night"
+   ],
+   [
+    "Dalam mitologi Yunani, ia bernama Medusa.",
+    "idle",
+    "mountain"
+   ],
+   [
+    "Rambutnya dipenuhi ular yang hidup.",
+    "fight",
+    "night"
+   ],
+   [
+    "Siapa pun yang menatapnya akan berubah menjadi batu.",
+    "fall",
+    "mountain"
+   ],
+   [
+    "Seorang pahlawan bernama Perseus mendapat tugas memenggalnya.",
+    "walk",
+    "forest"
+   ],
+   [
+    "Ia tidak menatap langsung, melainkan melihat pantulan di perisainya.",
+    "think",
+    "night"
+   ],
+   [
+    "Dengan cara itu, Medusa berhasil dikalahkan.",
+    "fight",
+    "mountain"
+   ],
+   [
+    "Kepalanya lalu dipakai Perseus sebagai senjata.",
+    "celebrate",
+    "sea"
+   ],
+   [
+    "Kadang kecerdikan lebih kuat daripada keberanian saja.",
+    "wave",
+    "mountain"
+   ],
+   [
+    "Kisah ini diceritakan ulang selama ribuan tahun.",
+    "walk",
+    "village"
+   ],
+   [
+    "Ini mitos, tetapi pelajarannya masih relevan.",
+    "think",
+    "night"
+   ],
+   [
+    "Saat menghadapi masalah besar, cari sudut pandang lain.",
+    "point",
+    "mountain"
+   ]
+  ]
+ }
+]

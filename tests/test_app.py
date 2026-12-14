@@ -248,3 +248,14 @@ def test_headless_producer(monkeypatch, tmp_path):
     assert (tmp_path / "out/video.mp4").stat().st_size > 10000
     assert [u.rsplit("/", 1)[1] for u in sent] == ["sendVideo", "sendMessage"]
     assert len(json.loads((db.data_dir() / "history.json").read_text())) == 1
+
+
+def test_bank_needs_no_api_key():
+    from app import auto
+    items = json.loads(auto.BANK.read_text(encoding="utf-8"))
+    for i in items:
+        assert all(a in content.ACTIONS and s in content.SETTINGS for _, a, s in i["scenes"]), i["id"]
+        assert 72 <= sum(len(n.split()) for n, _, _ in i["scenes"]) <= 120, i["id"]
+    assert auto.next_from_bank([items[0]["title"]])["title"] == items[1]["title"]
+    with pytest.raises(RuntimeError):
+        auto.next_from_bank([i["title"] for i in items])

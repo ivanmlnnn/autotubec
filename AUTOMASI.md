@@ -1,5 +1,8 @@
 # Automasi gratis lewat GitHub Actions (tanpa komputer)
 
+**Tanpa API key dan tanpa Telegram:** jadwal memakai naskah siap pakai di `content/naskah.json`
+(10 video), dubbing Piper, hasilnya diunduh dari Artifacts. Secret di bawah ini semuanya opsional.
+
 Dua kali sehari (sekitar 09:00 dan 17:00 WIB): riset, naskah, dubbing Piper, render, kirim ke Telegram.
 Anda menonton, lalu mengunggah sendiri dari aplikasi YouTube. Itu sekaligus persetujuannya.
 
@@ -11,7 +14,7 @@ Anda menonton, lalu mengunggah sendiri dari aplikasi YouTube. Itu sekaligus pers
 3. Tab Actions > Produksi Shorts > Run workflow untuk percobaan pertama.
 
 Tanpa Telegram, video ada di Artifacts pada halaman run (disimpan 7 hari).
-Tanpa GEMINI_API_KEY, isi kolom naskah saat Run workflow; jadwal otomatis akan gagal.
+Kalau 10 naskah habis, run akan gagal sampai naskah baru ditambahkan.
 
 Catatan: jadwal GitHub bisa terlambat. Di repo publik, jadwal mati setelah 60 hari tanpa aktivitas,
 dan artifact bisa diunduh pengguna GitHub lain. Jangan taruh key di kode.

@@ -52,6 +52,17 @@ def telegram(video, text):
     return True
 
 
+BANK = Path(__file__).resolve().parent.parent / "content/naskah.json"
+
+
+def next_from_bank(used):
+    for item in json.loads(BANK.read_text(encoding="utf-8")):
+        if item["title"] not in used:
+            return {"title": item["title"], "category": item["category"], "scenes": item["scenes"],
+                    "script": " ".join(s[0] for s in item["scenes"])}
+    raise RuntimeError("Bank naskah habis: tambahkan naskah baru di content/naskah.json")
+
+
 def main():
     history = data_dir() / "history.json"
     titles = json.loads(history.read_text()) if history.exists() else []
@@ -60,6 +71,8 @@ def main():
         db.x("INSERT INTO uploads(run_id,title,created) VALUES((SELECT COALESCE(MIN(run_id),0)-1 FROM uploads),?,0)", t)
     run_input = {k: env("INPUT_" + k.upper()) for k in ("topic", "script", "hook", "category")}
     run_input = {k: v for k, v in run_input.items() if v}
+    if not (run_input.get("topic") or run_input.get("script") or env("LLM_API_KEY")):
+        run_input = next_from_bank(titles)  # no API key needed
     run_input.setdefault("category", random.choice(content.CATEGORIES))
     rid, out = produce(run_input)
     dest = Path(env("OUT_DIR", "out"))
