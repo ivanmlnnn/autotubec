@@ -72,10 +72,16 @@ def main():
     run_input = {k: env("INPUT_" + k.upper()) for k in ("title", "topic", "script", "hook", "category", "setting", "style")}
     run_input = {k: v for k, v in run_input.items() if v}
     if not (run_input.get("topic") or run_input.get("script") or env("LLM_API_KEY")):
-        if run_input.get("title") or run_input.get("hook"):
+        stock = [i for i in json.loads(BANK.read_text(encoding="utf-8")) if i["title"] == run_input.get("title")]
+        if stock:
+            run_input = {**{k: v for k, v in run_input.items() if k in ("setting", "style")},
+                         "title": stock[0]["title"], "category": stock[0]["category"], "scenes": stock[0]["scenes"],
+                         "script": " ".join(x[0] for x in stock[0]["scenes"])}
+        elif run_input.get("title") or run_input.get("hook"):
             raise RuntimeError("Isi juga kolom 'Cerita' (80-110 kata): tanpa API key naskah tidak bisa ditulis otomatis")
-        run_input = {**{k: v for k, v in run_input.items() if k in ("setting", "style")},
-                     **next_from_bank(titles)}  # no API key needed
+        else:
+            run_input = {**{k: v for k, v in run_input.items() if k in ("setting", "style")},
+                         **next_from_bank(titles)}  # no API key needed
     for k in ("category", "setting", "style"):
         if run_input.get(k) == "otomatis":
             del run_input[k]
