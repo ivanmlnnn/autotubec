@@ -1,6 +1,7 @@
 """HD 3D landscape renderer in numpy: procedural terrain, water, sky, particles, moving camera, crossfades."""
 import math, os, subprocess
 import numpy as np
+from . import actors
 
 FPS = 30
 XFADE = 0.45
@@ -258,9 +259,10 @@ class Renderer:
             img += (np.asarray((40, 120, 140), np.float32) * (beam[None, :] * (1 - rows / self.H)[:, None])[..., None])
         return np.repeat(np.repeat(img, 2, 0), 2, 1)[:self.H, :self.W]
 
-    def frame(self, setting, move, k, t):
+    def frame(self, setting, move, k, t, lift=0.0):
         world, top, low, sun, fog, *_ = WORLDS[setting]
         (cx, cy, cz), yaw, horizon = self.camera(setting, move, k)
+        horizon -= self.H * lift  # make room for the actors below
         W, H, N = self.W, self.H, self.N
         s, c = math.sin(yaw), math.cos(yaw)
         d = self.d[:, None]
@@ -364,6 +366,15 @@ class Renderer:
                 put(p, rng.uniform(.2, .7), (235, 244, 248), .7)
 
 
+def compose(R, shot, move, k, t):
+    """One finished frame: landscape, then the people or creatures acting out the sentence."""
+    act = shot.get("act")
+    if not act:
+        return R.frame(shot["setting"], move, k, t).astype(np.float32)
+    img = R.frame(shot["setting"], move, k, t, .08).astype(np.float32)
+    return actors.draw(img, act, shot["setting"], shot.get("region"), t, min(k, 1.0))
+
+
 def render(shots, durations, out_path, progress=None):
     scale = float(os.environ.get("RENDER_SCALE", "1"))
     W, H = int(1080 * scale) // 2 * 2, int(1920 * scale) // 2 * 2
@@ -384,17 +395,17 @@ def render(shots, durations, out_path, progress=None):
             total = max(1, round(elapsed * fps) - written)
             for i in range(total):
                 t = (start + i) / fps
-                img = R.frame(shot["setting"], move, i / total, t)
+                img = compose(R, shot, move, i / total, t)
                 if prev and i < XFADE * fps:  # crossfade out of the previous shot, which keeps moving
                     a = float(smooth(0, 1, (i + 1) / (XFADE * fps + 1)))
-                    old = R.frame(prev[0], prev[1], 1 + i / total * .25, t)
+                    old = compose(R, prev[0], prev[1], 1 + i / total * .25, t)
                     img = old * (1 - a) + img * a
                 img = img * vignette
                 if n == 0 and i < .2 * fps:  # flash on the hook
                     img = img + (255 - img) * (.7 * (1 - i / (.2 * fps)))
                 proc.stdin.write(img.astype(np.uint8).tobytes())
             written += total
-            prev = (shot["setting"], move)
+            prev = (shot, move)
             if progress:
                 progress(n + 1, len(shots))
         proc.stdin.close()

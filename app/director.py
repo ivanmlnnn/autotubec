@@ -32,3 +32,47 @@ def direct(narrations, hints, title="", forced=None):
         last = match(text) or (hint if hint in SETTINGS else last)
         out.append(last)
     return out
+
+
+# What the people in the scene do, chosen from the words of the sentence (first match wins).
+ACT_RULES = [
+    ("swept", r"tsunami|menyapu|diterjang|terseret|banjir"),
+    ("stone", r"membatu|menjadi batu|jadi batu"),
+    ("pray", r"berdoa|doanya|memohon|mengutuk|kutuk"),
+    ("reject", r"menolak|malu dan|mengusir|durhaka"),
+    ("meet", r"menyambut|berpelukan|pulang|rindu"),
+    ("hero", r"perseus|pahlawan|memenggal|perisai|bertarung|perang|pasukan"),
+    ("medusa", r"medusa|ular"),
+    ("queen", r"ratu|nyi roro|putri|dewi"),
+    ("sink", r"ditarik ombak|tenggelam|ditelan|hanyut"),
+    ("mourn", r"meninggal|kehilangan nyawa|korban|tewas|kelaparan|punah|hancur"),
+    ("cold", r"salju|beku|kedinginan|musim dingin|gagal panen|panen gagal"),
+    ("boom", r"terdengar|suara|dentuman|gemuruh"),
+    ("flee", r"meletus|meledak|letusan|ledakan|erupsi|melarikan|mengungsi|runtuh|gempa"),
+    ("bite", r"gigit|mangsa|racun|menerkam|memburu"),
+    ("dragonrun", r"berlari cepat|mengejar"),
+    ("komodo", r"komodo|kadal"),
+    ("dive", r"menyelam|turun sampai|kapal selam|terdalam|palung|titik"),
+    ("build", r"dibangun|membangun|disusun|balok|pondasi"),
+    ("dig", r"menggali|pembersihan|membersihkan|arkeolog|ditemukan|mencari|abu vulkanik|terbengkalai"),
+    ("sail", r"kapal|perahu|merantau|berlayar|nelayan|pelaut"),
+    ("travel", r"pergi|berjalan|perjalanan|datang ke"),
+    ("celebrate", r"diakui|menang|kemenangan|berhasil|merayakan|luar biasa|saudagar"),
+]
+
+
+def act(text, setting, title=""):
+    text = str(text).lower()
+    for name, pattern in ACT_RULES:
+        if re.search(rf"\b(?:{pattern})", text):
+            return name
+    if setting == "deep":
+        return "fish"
+    if "komodo" in title.lower():
+        return "komodo"
+    return "watch"
+
+
+def region(*texts):
+    greek = r"\b(yunani|medusa|perseus|atlantis|plato|zeus|olimpus|romawi)"
+    return "greek" if re.search(greek, " ".join(map(str, texts)).lower()) else "nusantara"

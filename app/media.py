@@ -127,7 +127,7 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
-Style: S,DejaVu Sans,72,&H00FFFFFF,&H00101010,&H80000000,-1,1,6,2,2,80,80,430
+Style: S,DejaVu Sans,72,&H00FFFFFF,&H00101010,&H80000000,-1,1,6,2,2,80,80,210
 Style: Hook,DejaVu Sans,96,&H0000E6FF,&H00101010,&H80000000,-1,1,8,3,8,70,70,260
 
 [Events]

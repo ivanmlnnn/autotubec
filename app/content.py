@@ -138,7 +138,8 @@ def script(ctx):
     ide, facts = ctx.need("idea"), ctx.need("factcheck")
     hook, hooks = str(ctx.input.get("hook") or "").strip(), []
     if ctx.input.get("scenes"):  # hand-written script from content/naskah.json
-        out = {"scenes": [{"narration": n, "action": a, "setting": s} for n, a, s in ctx.input["scenes"]],
+        out = {"scenes": [{"narration": n, "action": a, "setting": s, "act": (rest or [None])[0]}
+                          for n, a, s, *rest in ctx.input["scenes"]],
                "description": ide["title"] + " #shorts", "tags": ["shorts", ide["category"]],
                "claims_checked": False, "unsupported_claims": []}
     elif manual_script(ctx):
@@ -186,6 +187,8 @@ def storyboard(ctx):
         shots.append({"index": i, "narration": s["narration"],
                       "action": s["action"] if s.get("action") in ACTIONS else ACTIONS[(i * 3 + 1) % len(ACTIONS)],
                       "setting": places[i],
+                      "act": s.get("act") or director.act(s["narration"], places[i], sc.get("title", "")),
+                      "region": director.region(sc.get("title", ""), " ".join(x["narration"] for x in scenes)),
                       "camera": ["push", "orbit_left", "static", "orbit_right"][i % 4],
                       "estimate": round(max(1.5, words / 2.3 + 0.4), 2)})
     return {"shots": shots, "estimated_seconds": round(sum(s["estimate"] for s in shots), 1)}

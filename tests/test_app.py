@@ -255,8 +255,8 @@ def test_bank_needs_no_api_key():
     from app import auto
     items = json.loads(auto.BANK.read_text(encoding="utf-8"))
     for i in items:
-        assert all(a in content.ACTIONS and s in content.SETTINGS for _, a, s in i["scenes"]), i["id"]
-        assert 72 <= sum(len(n.split()) for n, _, _ in i["scenes"]) <= 120, i["id"]
+        assert all(a in content.ACTIONS and s in content.SETTINGS for _, a, s, _act in i["scenes"]), i["id"]
+        assert 72 <= sum(len(n.split()) for n, *_ in i["scenes"]) <= 120, i["id"]
     assert auto.next_from_bank([items[0]["title"]])["title"] == items[1]["title"]
     with pytest.raises(RuntimeError):
         auto.next_from_bank([i["title"] for i in items])
@@ -273,3 +273,20 @@ def test_director_and_every_world_renders():
     for name, f in frames.items():
         assert f.shape == (160, 90, 3) and f.std() > 8, name
         assert (r.frame(name, "orbit_left", .9, 3.0) != f).any(), name
+
+
+def test_every_act_moves_and_matches_story():
+    from app import actors, director, landscape, auto
+    import numpy as np
+    assert director.act("Tsunami menyapu desa.", "tsunami") == "swept"
+    assert director.act("Malin membatu di pantai.", "sea") == "stone"
+    assert director.region("Kisah Medusa") == "greek"
+    R = landscape.Renderer(90, 160)
+    for name in actors.ACTS:
+        base = dict(setting="village", act=name, region="nusantara")
+        a, b = (landscape.compose(R, base, "push", .5, t) for t in (1.0, 1.4))
+        plain = R.frame("village", "push", .5, 1.0, .08)
+        assert np.abs(a - plain).mean() > 2, name
+        assert np.abs(a - b).mean() > .05, name
+    for item in json.loads(auto.BANK.read_text(encoding="utf-8")):
+        assert all(s[3] in actors.ACTS for s in item["scenes"]), item["id"]

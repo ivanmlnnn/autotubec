@@ -7,57 +7,68 @@
    [
     "Ledakan ini terdengar ribuan kilometer jauhnya.",
     "fall",
-    "volcano"
+    "volcano",
+    "boom"
    ],
    [
     "Tahun 1883, Krakatau di Selat Sunda meletus dengan dahsyat.",
     "point",
-    "volcano"
+    "volcano",
+    "flee"
    ],
    [
     "Suaranya sampai ke Pulau Rodrigues di tengah Samudra Hindia.",
     "think",
-    "sea"
+    "sea",
+    "boom"
    ],
    [
     "Lalu datang ancaman yang lebih mematikan.",
     "idle",
-    "night"
+    "night",
+    "watch"
    ],
    [
     "Tsunami raksasa menyapu pesisir Banten dan Lampung.",
     "run",
-    "sea"
+    "sea",
+    "swept"
    ],
    [
     "Puluhan ribu orang kehilangan nyawa.",
     "think",
-    "village"
+    "village",
+    "mourn"
    ],
    [
     "Abunya naik tinggi, menyebar ke langit dunia, dan suhu bumi sempat turun.",
     "point",
-    "night"
+    "night",
+    "mourn"
    ],
    [
     "Puluhan tahun kemudian, sebuah gunung baru muncul dari laut.",
     "jump",
-    "sea"
+    "sea",
+    "watch"
    ],
    [
     "Namanya Anak Krakatau, dan ia masih aktif sampai sekarang.",
     "wave",
-    "volcano"
+    "volcano",
+    "watch"
    ],
    [
     "Alam yang tampak tenang tetap harus kita pantau dengan waspada.",
     "think",
-    "sea"
+    "sea",
+    "mourn"
    ],
    [
     "Kamu tahu gunung itu masih terus tumbuh?",
     "point",
-    "volcano"
+    "volcano",
+    "watch"
    ]
   ]
  },
@@ -69,52 +80,62 @@
    [
     "Sebuah gunung Indonesia pernah menghapus musim panas.",
     "point",
-    "volcano"
+    "volcano",
+    "flee"
    ],
    [
     "Namanya Tambora, berdiri di Pulau Sumbawa.",
     "wave",
-    "mountain"
+    "mountain",
+    "watch"
    ],
    [
     "Pada April 1815, gunung itu meledak luar biasa hebat.",
     "fall",
-    "volcano"
+    "volcano",
+    "flee"
    ],
    [
     "Puncaknya runtuh dan meninggalkan kaldera raksasa.",
     "think",
-    "mountain"
+    "mountain",
+    "watch"
    ],
    [
     "Puluhan ribu orang meninggal, banyak karena kelaparan sesudahnya.",
     "idle",
-    "village"
+    "village",
+    "mourn"
    ],
    [
     "Abu dan gas belerang naik sangat tinggi, lalu menghalangi sinar matahari.",
     "point",
-    "night"
+    "night",
+    "watch"
    ],
    [
     "Setahun kemudian, Eropa dan Amerika Utara mengalami cuaca kacau.",
     "run",
-    "mountain"
+    "mountain",
+    "cold"
    ],
    [
     "Salju turun di bulan Juni dan panen gagal.",
     "think",
-    "village"
+    "village",
+    "cold"
    ],
    [
     "Tahun 1816 pun dikenal sebagai tahun tanpa musim panas.",
     "point",
-    "night"
+    "night",
+    "cold"
    ],
    [
     "Satu letusan di Indonesia terasa sampai ke belahan bumi lain.",
     "point",
-    "volcano"
+    "volcano",
+    "watch"
    ]
   ]
  },
@@ -126,52 +147,62 @@
    [
     "Jangan pakai baju hijau di pantai ini.",
     "point",
-    "sea"
+    "sea",
+    "watch"
    ],
    [
     "Begitu pesan yang sering terdengar di pesisir selatan Jawa.",
     "think",
-    "village"
+    "village",
+    "watch"
    ],
    [
     "Menurut legenda, laut selatan dikuasai Nyi Roro Kidul.",
     "wave",
-    "sea"
+    "sea",
+    "queen"
    ],
    [
     "Ia digambarkan sebagai ratu cantik dengan istana di dasar samudra.",
     "celebrate",
-    "night"
+    "night",
+    "queen"
    ],
    [
     "Warna hijau dipercaya sebagai warna kesukaannya.",
     "idle",
-    "sea"
+    "sea",
+    "celebrate"
    ],
    [
     "Konon, siapa pun yang memakainya bisa ditarik ombak.",
     "fall",
-    "sea"
+    "sea",
+    "sink"
    ],
    [
     "Itu cerita rakyat, bukan fakta yang terbukti.",
     "think",
-    "night"
+    "night",
+    "watch"
    ],
    [
     "Bahaya nyata di sana adalah ombak besar dan arus balik yang kuat.",
     "run",
-    "sea"
+    "sea",
+    "sail"
    ],
    [
     "Jadi apa pun warna bajumu, jangan remehkan laut.",
     "point",
-    "sea"
+    "sea",
+    "watch"
    ],
    [
     "Patuhi selalu rambu dan petugas pantai.",
     "wave",
-    "sea"
+    "sea",
+    "watch"
    ]
   ]
  },
@@ -183,57 +214,68 @@
    [
     "Danau tenang ini lahir dari bencana raksasa.",
     "point",
-    "mountain"
+    "mountain",
+    "watch"
    ],
    [
     "Danau Toba di Sumatra Utara tampak begitu damai.",
     "wave",
-    "sea"
+    "sea",
+    "watch"
    ],
    [
     "Padahal cekungannya adalah kaldera gunung api super.",
     "think",
-    "volcano"
+    "volcano",
+    "watch"
    ],
    [
     "Letusan terbesarnya terjadi sekitar tujuh puluh empat ribu tahun lalu.",
     "fall",
-    "volcano"
+    "volcano",
+    "flee"
    ],
    [
     "Abunya ditemukan sampai ke India.",
     "point",
-    "night"
+    "night",
+    "boom"
    ],
    [
     "Sebagian ilmuwan menduga manusia purba nyaris punah karenanya.",
     "think",
-    "night"
+    "night",
+    "mourn"
    ],
    [
     "Tetapi penelitian lain membantah dugaan itu, dan perdebatannya belum selesai.",
     "idle",
-    "forest"
+    "forest",
+    "watch"
    ],
    [
     "Di tengah danau kini berdiri Pulau Samosir yang luas.",
     "walk",
-    "mountain"
+    "mountain",
+    "travel"
    ],
    [
     "Tempat seindah ini menyimpan sejarah yang sangat dahsyat.",
     "celebrate",
-    "mountain"
+    "mountain",
+    "celebrate"
    ],
    [
     "Kalau berkunjung, ingatlah cerita besar di bawah airnya.",
     "wave",
-    "sea"
+    "sea",
+    "watch"
    ],
    [
     "Alam bisa sangat indah sekaligus sangat kuat.",
     "point",
-    "mountain"
+    "mountain",
+    "watch"
    ]
   ]
  },
@@ -245,57 +287,68 @@
    [
     "Bangunan sebesar ini pernah terlupakan.",
     "think",
-    "forest"
+    "forest",
+    "watch"
    ],
    [
     "Borobudur dibangun sekitar abad ke delapan dan sembilan di Jawa Tengah.",
     "point",
-    "mountain"
+    "mountain",
+    "watch"
    ],
    [
     "Jutaan balok batu disusun menjadi candi Buddha raksasa.",
     "walk",
-    "village"
+    "village",
+    "build"
    ],
    [
     "Dindingnya dipenuhi ribuan panel relief yang bercerita.",
     "wave",
-    "village"
+    "village",
+    "watch"
    ],
    [
     "Berabad kemudian, candi ini terbengkalai.",
     "idle",
-    "night"
+    "night",
+    "dig"
    ],
    [
     "Abu vulkanik dan tumbuhan liar menutupi sebagian tubuhnya.",
     "fall",
-    "volcano"
+    "volcano",
+    "dig"
    ],
    [
     "Pada 1814, Raffles mendapat kabar lalu memerintahkan pembersihan.",
     "run",
-    "forest"
+    "forest",
+    "dig"
    ],
    [
     "Kini Borobudur diakui sebagai Warisan Dunia.",
     "celebrate",
-    "mountain"
+    "mountain",
+    "celebrate"
    ],
    [
     "Bayangkan, berapa banyak rahasia lain yang masih tertutup tanah?",
     "think",
-    "forest"
+    "forest",
+    "dig"
    ],
    [
     "Setiap batunya adalah bukti kemampuan luar biasa leluhur kita.",
     "point",
-    "village"
+    "village",
+    "watch"
    ],
    [
     "Sudahkah kamu melihatnya langsung?",
     "wave",
-    "mountain"
+    "mountain",
+    "watch"
    ]
   ]
  },
@@ -307,57 +360,68 @@
    [
     "Naga sungguhan hidup di Indonesia.",
     "point",
-    "forest"
+    "forest",
+    "komodo"
    ],
    [
     "Namanya komodo, kadal terbesar yang masih hidup.",
     "wave",
-    "forest"
+    "forest",
+    "komodo"
    ],
    [
     "Panjang tubuhnya bisa mencapai sekitar tiga meter.",
     "walk",
-    "mountain"
+    "mountain",
+    "komodo"
    ],
    [
     "Lidah bercabangnya membantu mencium mangsa dari jauh.",
     "think",
-    "forest"
+    "forest",
+    "komodo"
    ],
    [
     "Gigitannya bukan sekadar luka biasa.",
     "fight",
-    "forest"
+    "forest",
+    "bite"
    ],
    [
     "Peneliti menemukan kelenjar racun di rahangnya.",
     "point",
-    "night"
+    "night",
+    "bite"
    ],
    [
     "Racun itu membuat darah mangsa sulit membeku.",
     "fall",
-    "forest"
+    "forest",
+    "bite"
    ],
    [
     "Meski tampak lambat, komodo bisa berlari cepat dalam jarak pendek.",
     "run",
-    "mountain"
+    "mountain",
+    "dragonrun"
    ],
    [
     "Jadi kalau bertemu, kagumi saja dari jarak aman.",
     "wave",
-    "sea"
+    "sea",
+    "komodo"
    ],
    [
     "Di alam liar, hewan ini hanya ada di beberapa pulau di Nusa Tenggara Timur.",
     "point",
-    "mountain"
+    "mountain",
+    "komodo"
    ],
    [
     "Karena itu, habitatnya harus kita jaga bersama.",
     "think",
-    "forest"
+    "forest",
+    "komodo"
    ]
   ]
  },
@@ -369,57 +433,68 @@
    [
     "Kota hilang ini mungkin tidak pernah ada.",
     "think",
-    "sea"
+    "sea",
+    "sink"
    ],
    [
     "Namanya Atlantis, pulau megah yang katanya tenggelam.",
     "point",
-    "sea"
+    "sea",
+    "watch"
    ],
    [
     "Sumber tertua yang kita kenal adalah tulisan filsuf Yunani, Plato.",
     "walk",
-    "village"
+    "village",
+    "travel"
    ],
    [
     "Ia menggambarkan bangsa kuat yang menjadi sombong.",
     "celebrate",
-    "village"
+    "village",
+    "celebrate"
    ],
    [
     "Lalu dalam satu hari dan malam, pulau itu ditelan laut.",
     "fall",
-    "sea"
+    "sea",
+    "sink"
    ],
    [
     "Banyak orang sudah mencarinya di berbagai tempat.",
     "run",
-    "mountain"
+    "mountain",
+    "sail"
    ],
    [
     "Sampai sekarang tidak ada bukti arkeologi yang meyakinkan.",
     "idle",
-    "night"
+    "night",
+    "dig"
    ],
    [
     "Banyak ahli menilai kisah itu adalah perumpamaan moral.",
     "think",
-    "forest"
+    "forest",
+    "watch"
    ],
    [
     "Tetapi justru misteri itulah yang membuatnya terus hidup.",
     "wave",
-    "sea"
+    "sea",
+    "watch"
    ],
    [
     "Menurutmu, cerita itu sejarah atau hanya pelajaran?",
     "think",
-    "sea"
+    "sea",
+    "watch"
    ],
    [
     "Sejauh ini, jawabannya condong ke pelajaran.",
     "point",
-    "night"
+    "night",
+    "watch"
    ]
   ]
  },
@@ -431,57 +506,68 @@
    [
     "Satu kalimat ibu mengubah anaknya menjadi batu.",
     "point",
-    "sea"
+    "sea",
+    "stone"
    ],
    [
     "Ini legenda Malin Kundang dari Sumatra Barat.",
     "wave",
-    "village"
+    "village",
+    "watch"
    ],
    [
     "Malin pergi merantau demi mengubah nasib keluarga.",
     "walk",
-    "sea"
+    "sea",
+    "sail"
    ],
    [
     "Bertahun kemudian, ia pulang sebagai saudagar kaya.",
     "celebrate",
-    "village"
+    "village",
+    "celebrate"
    ],
    [
     "Ibunya berlari menyambut dengan penuh rindu.",
     "run",
-    "village"
+    "village",
+    "meet"
    ],
    [
     "Namun Malin malu dan menolak mengakuinya.",
     "fight",
-    "sea"
+    "sea",
+    "reject"
    ],
    [
     "Hati ibunya hancur, lalu ia berdoa.",
     "think",
-    "night"
+    "night",
+    "pray"
    ],
    [
     "Badai datang, dan menurut cerita, Malin membatu di pantai.",
     "fall",
-    "sea"
+    "sea",
+    "stone"
    ],
    [
     "Legenda ini mengingatkan, jangan pernah malu pada orang tuamu.",
     "idle",
-    "night"
+    "night",
+    "watch"
    ],
    [
     "Sampai kini, orang menunjuk sebuah batu di Pantai Air Manis.",
     "point",
-    "sea"
+    "sea",
+    "watch"
    ],
    [
     "Benar atau tidak, pesannya tetap terasa dekat.",
     "think",
-    "village"
+    "village",
+    "watch"
    ]
   ]
  },
@@ -493,57 +579,68 @@
    [
     "Gunung Everest bisa tenggelam di sini.",
     "point",
-    "sea"
+    "sea",
+    "dive"
    ],
    [
     "Namanya Palung Mariana, di Samudra Pasifik.",
     "wave",
-    "sea"
+    "sea",
+    "fish"
    ],
    [
     "Titik terdalamnya hampir sebelas kilometer.",
     "fall",
-    "night"
+    "night",
+    "dive"
    ],
    [
     "Sinar matahari sama sekali tidak sampai ke dasar.",
     "think",
-    "night"
+    "night",
+    "dive"
    ],
    [
     "Tekanannya lebih dari seribu kali tekanan udara di permukaan.",
     "fight",
-    "night"
+    "night",
+    "fish"
    ],
    [
     "Airnya dingin, hanya sedikit di atas titik beku.",
     "idle",
-    "sea"
+    "sea",
+    "fish"
    ],
    [
     "Tetapi kehidupan tetap ada di sana.",
     "jump",
-    "sea"
+    "sea",
+    "fish"
    ],
    [
     "Ada organisme kecil yang mampu bertahan dalam gelap total.",
     "walk",
-    "night"
+    "night",
+    "fish"
    ],
    [
     "Laut dalam masih menyimpan banyak hal yang belum kita lihat.",
     "point",
-    "sea"
+    "sea",
+    "dive"
    ],
    [
     "Manusia baru beberapa kali turun sampai ke titik terdalam itu.",
     "walk",
-    "night"
+    "night",
+    "dive"
    ],
    [
     "Berani ikut menyelam?",
     "wave",
-    "sea"
+    "sea",
+    "fish"
    ]
   ]
  },
@@ -555,62 +652,74 @@
    [
     "Jangan pernah menatap matanya.",
     "point",
-    "night"
+    "night",
+    "medusa"
    ],
    [
     "Dalam mitologi Yunani, ia bernama Medusa.",
     "idle",
-    "mountain"
+    "mountain",
+    "medusa"
    ],
    [
     "Rambutnya dipenuhi ular yang hidup.",
     "fight",
-    "night"
+    "night",
+    "medusa"
    ],
    [
     "Siapa pun yang menatapnya akan berubah menjadi batu.",
     "fall",
-    "mountain"
+    "mountain",
+    "gaze"
    ],
    [
     "Seorang pahlawan bernama Perseus mendapat tugas memenggalnya.",
     "walk",
-    "forest"
+    "forest",
+    "travel"
    ],
    [
     "Ia tidak menatap langsung, melainkan melihat pantulan di perisainya.",
     "think",
-    "night"
+    "night",
+    "hero"
    ],
    [
     "Dengan cara itu, Medusa berhasil dikalahkan.",
     "fight",
-    "mountain"
+    "mountain",
+    "hero"
    ],
    [
     "Kepalanya lalu dipakai Perseus sebagai senjata.",
     "celebrate",
-    "sea"
+    "sea",
+    "hero"
    ],
    [
     "Kadang kecerdikan lebih kuat daripada keberanian saja.",
     "wave",
-    "mountain"
+    "mountain",
+    "watch"
    ],
    [
     "Kisah ini diceritakan ulang selama ribuan tahun.",
     "walk",
-    "village"
+    "village",
+    "watch"
    ],
    [
     "Ini mitos, tetapi pelajarannya masih relevan.",
     "think",
-    "night"
+    "night",
+    "watch"
    ],
    [
     "Saat menghadapi masalah besar, cari sudut pandang lain.",
     "point",
-    "mountain"
+    "mountain",
+    "watch"
    ]
   ]
  }
