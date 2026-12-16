@@ -290,3 +290,13 @@ def test_every_act_moves_and_matches_story():
         assert np.abs(a - b).mean() > .05, name
     for item in json.loads(auto.BANK.read_text(encoding="utf-8")):
         assert all(s[3] in actors.ACTS for s in item["scenes"]), item["id"]
+
+
+def test_regions_and_outfits():
+    from app import actors, director
+    assert director.region("Malin Kundang") == "minang"
+    assert director.region("Komodo") == "ntt"
+    assert director.region("Candi Prambanan") == "jawa"
+    assert director.region("Gunung biasa") == "nusantara"
+    for r in ("jawa", "minang", "ntt", "greek", "nusantara"):
+        assert all(v in actors.OUTFITS for k, v in actors.cast(r).items() if k != "region")

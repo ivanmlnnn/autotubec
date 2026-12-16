@@ -722,5 +722,297 @@
     "watch"
    ]
   ]
+ },
+ {
+  "id": "jonggrang",
+  "title": "Seribu Candi dalam Satu Malam",
+  "category": "Mitologi Indonesia",
+  "scenes": [
+   [
+    "Seribu candi harus selesai dalam satu malam.",
+    "idle",
+    "temple",
+    "build"
+   ],
+   [
+    "Begitulah syarat dalam legenda Roro Jonggrang dari Jawa.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Bandung Bondowoso ingin menikahi sang putri.",
+    "idle",
+    "village",
+    "travel"
+   ],
+   [
+    "Roro Jonggrang menerima, tetapi ia mengajukan syarat yang mustahil.",
+    "idle",
+    "temple",
+    "watch"
+   ],
+   [
+    "Bondowoso lalu meminta bantuan makhluk halus untuk membangun candi.",
+    "idle",
+    "night",
+    "build"
+   ],
+   [
+    "Menjelang fajar, jumlah candinya hampir genap.",
+    "idle",
+    "temple",
+    "build"
+   ],
+   [
+    "Sang putri panik, lalu membangunkan para wanita untuk menumbuk padi.",
+    "idle",
+    "village",
+    "flee"
+   ],
+   [
+    "Ayam berkokok dan makhluk halus pun menghilang.",
+    "idle",
+    "night",
+    "watch"
+   ],
+   [
+    "Menurut legenda, Roro Jonggrang berubah menjadi arca.",
+    "idle",
+    "temple",
+    "stone"
+   ],
+   [
+    "Ini cerita rakyat, sedangkan Candi Prambanan adalah bangunan nyata.",
+    "idle",
+    "temple",
+    "watch"
+   ],
+   [
+    "Keduanya sering dikaitkan dalam kisah yang diceritakan turun-temurun.",
+    "idle",
+    "temple",
+    "watch"
+   ]
+  ]
+ },
+ {
+  "id": "sangkuriang",
+  "title": "Perahu Terbalik Menjadi Gunung",
+  "category": "Mitologi Indonesia",
+  "scenes": [
+   [
+    "Gunung ini katanya perahu yang terbalik.",
+    "idle",
+    "mountain",
+    "watch"
+   ],
+   [
+    "Itu legenda Sangkuriang dari tanah Sunda.",
+    "idle",
+    "forest",
+    "watch"
+   ],
+   [
+    "Sangkuriang jatuh cinta tanpa tahu wanita itu ibunya.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Sang ibu mengajukan syarat, bendungan dan perahu dalam satu malam.",
+    "idle",
+    "night",
+    "build"
+   ],
+   [
+    "Sangkuriang bekerja dengan bantuan makhluk gaib.",
+    "idle",
+    "forest",
+    "build"
+   ],
+   [
+    "Menjelang pagi, sang ibu menebarkan kain hingga langit tampak terang.",
+    "idle",
+    "night",
+    "pray"
+   ],
+   [
+    "Sangkuriang marah dan menendang perahunya.",
+    "idle",
+    "sea",
+    "reject"
+   ],
+   [
+    "Perahu itu jatuh terbalik dan menjadi gunung.",
+    "idle",
+    "mountain",
+    "sail"
+   ],
+   [
+    "Gunung itu bernama Tangkuban Perahu, dekat Bandung.",
+    "idle",
+    "mountain",
+    "watch"
+   ],
+   [
+    "Legenda ini bukan penjelasan ilmiah, karena gunung itu terbentuk oleh aktivitas vulkanik.",
+    "idle",
+    "volcano",
+    "watch"
+   ],
+   [
+    "Namun ceritanya tetap hidup sampai hari ini.",
+    "idle",
+    "mountain",
+    "watch"
+   ]
+  ]
+ },
+ {
+  "id": "merapi",
+  "title": "Gunung Paling Aktif di Jawa",
+  "category": "Tragedi alam",
+  "scenes": [
+   [
+    "Gunung ini hampir selalu bergemuruh.",
+    "idle",
+    "volcano",
+    "boom"
+   ],
+   [
+    "Namanya Merapi, di perbatasan Yogyakarta dan Jawa Tengah.",
+    "idle",
+    "mountain",
+    "watch"
+   ],
+   [
+    "Ia termasuk gunung api paling aktif di Indonesia.",
+    "idle",
+    "volcano",
+    "watch"
+   ],
+   [
+    "Letusannya sering berupa awan panas yang meluncur cepat.",
+    "idle",
+    "volcano",
+    "flee"
+   ],
+   [
+    "Warga di lerengnya hidup berdampingan dengan risiko itu.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Petugas memantau getaran dan perubahan bentuk puncaknya.",
+    "idle",
+    "mountain",
+    "dig"
+   ],
+   [
+    "Saat status naik, warga harus segera mengungsi.",
+    "idle",
+    "village",
+    "flee"
+   ],
+   [
+    "Letusan besar tahun dua ribu sepuluh menelan banyak korban.",
+    "idle",
+    "village",
+    "mourn"
+   ],
+   [
+    "Abu vulkanik juga menyuburkan tanah di sekitarnya.",
+    "idle",
+    "forest",
+    "dig"
+   ],
+   [
+    "Karena itu, banyak orang tetap memilih tinggal di sana.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Kuncinya adalah waspada dan patuh pada peringatan.",
+    "idle",
+    "volcano",
+    "watch"
+   ]
+  ]
+ },
+ {
+  "id": "kelimutu",
+  "title": "Danau Tiga Warna yang Berubah",
+  "category": "Misteri dan fakta unik",
+  "scenes": [
+   [
+    "Tiga danau di satu gunung ini bisa berganti warna.",
+    "idle",
+    "lake",
+    "watch"
+   ],
+   [
+    "Namanya Kelimutu, di Pulau Flores.",
+    "idle",
+    "mountain",
+    "watch"
+   ],
+   [
+    "Warnanya pernah biru, hijau, merah, atau cokelat.",
+    "idle",
+    "lake",
+    "watch"
+   ],
+   [
+    "Penduduk setempat percaya danau itu tempat arwah beristirahat.",
+    "idle",
+    "night",
+    "pray"
+   ],
+   [
+    "Itu kepercayaan adat yang diwariskan turun-temurun.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Para peneliti menduga warnanya berubah karena kandungan mineral dan gas.",
+    "idle",
+    "lake",
+    "dig"
+   ],
+   [
+    "Aktivitas gunung api di bawahnya ikut memengaruhi kimia air.",
+    "idle",
+    "volcano",
+    "flee"
+   ],
+   [
+    "Penyebab pastinya masih terus dipelajari.",
+    "idle",
+    "lake",
+    "watch"
+   ],
+   [
+    "Setiap fajar, banyak wisatawan mendaki untuk melihatnya.",
+    "idle",
+    "mountain",
+    "travel"
+   ],
+   [
+    "Alam kadang punya cara sendiri untuk memukau kita.",
+    "idle",
+    "lake",
+    "celebrate"
+   ],
+   [
+    "Sudahkah kamu masuk daftar tempat yang ingin dikunjungi?",
+    "idle",
+    "mountain",
+    "watch"
+   ]
+  ]
  }
 ]

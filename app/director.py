@@ -74,5 +74,11 @@ def act(text, setting, title=""):
 
 
 def region(*texts):
-    greek = r"\b(yunani|medusa|perseus|atlantis|plato|zeus|olimpus|romawi)"
-    return "greek" if re.search(greek, " ".join(map(str, texts)).lower()) else "nusantara"
+    text = " ".join(map(str, texts)).lower()
+    for name, pattern in (("greek", r"yunani|medusa|perseus|atlantis|plato|zeus|olimpus|romawi"),
+                          ("minang", r"minang|sumatra barat|malin|padang"),
+                          ("ntt", r"komodo|nusa tenggara|flores|kelimutu|sumbawa|tambora"),
+                          ("jawa", r"jawa|borobudur|prambanan|nyi roro|merapi|yogya|jonggrang|sunda|tangkuban|bandung|banten")):
+        if re.search(rf"\b(?:{pattern})", text):
+            return name
+    return "nusantara"

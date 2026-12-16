@@ -140,6 +140,12 @@ OUTFITS = {
     "hero": dict(skin=(206, 148, 108), top=(176, 132, 62), legs=(206, 148, 108), hair=(70, 44, 26), hat="helmet", skirt=(150, 46, 40)),
     "medusa": dict(skin=(128, 170, 118), top=(72, 44, 100), legs=(72, 44, 100), hair=(52, 104, 52), hat="snakes", skirt=(62, 38, 88)),
     "coat": dict(skin=(232, 188, 158), top=(92, 62, 50), legs=(46, 44, 52), hair=(150, 104, 58), hat="tophat", skirt=None),
+    "jawa_m": dict(skin=(176, 124, 88), top=(36, 40, 70), legs=(120, 72, 44), hair=(24, 18, 18), hat="blangkon", skirt=(120, 72, 44)),
+    "jawa_f": dict(skin=(190, 136, 98), top=(24, 120, 84), legs=(110, 66, 44), hair=(20, 16, 16), hat="bun", skirt=(112, 66, 44)),
+    "minang_m": dict(skin=(184, 130, 92), top=(150, 24, 30), legs=(24, 24, 28), hair=(24, 18, 18), hat="saluak", skirt=(196, 150, 44)),
+    "minang_f": dict(skin=(196, 140, 100), top=(140, 24, 40), legs=(90, 40, 40), hair=(20, 16, 16), hat="tengkuluk", skirt=(190, 140, 44)),
+    "ntt_m": dict(skin=(150, 100, 70), top=(120, 50, 40), legs=(40, 44, 90), hair=(20, 16, 16), hat="ikat", skirt=(40, 44, 90)),
+    "ntt_f": dict(skin=(160, 108, 76), top=(190, 120, 40), legs=(120, 50, 40), hair=(20, 16, 16), hat="bun", skirt=(150, 50, 44)),
     "modern": dict(skin=(190, 132, 92), top=(232, 184, 40), legs=(60, 64, 80), hair=(28, 20, 18), hat=None, skirt=None),
 }
 
@@ -227,6 +233,11 @@ def human(st, x, z, outfit, name="stand", face=1, speed=1.0, offset=0.0, scale=1
     elif o["hat"] == "caping":
         st.poly([(hx - .34 * u, hy + .09 * u, hz - .2), (hx, hy + .34 * u, hz - .2), (hx + .34 * u, hy + .09 * u, hz - .2)],
                 (206, 172, 100))
+    elif o["hat"] in ("blangkon", "saluak", "tengkuluk"):
+        col = {"blangkon": (110, 70, 44), "saluak": (196, 150, 44), "tengkuluk": (190, 40, 50)}[o["hat"]]
+        st.limb((hx - .12 * u, hy + .1 * u, hz - .17), (hx + .12 * u, hy + .1 * u, hz - .17), .07 * u, .07 * u, col, **kw)
+        if o["hat"] == "tengkuluk":
+            st.poly([(hx - .1 * u, hy + .16 * u, hz - .2), (hx, hy + .3 * u, hz - .2), (hx + .1 * u, hy + .16 * u, hz - .2)], col)
     elif o["hat"] == "ikat":
         st.limb((hx - r, hy + .09 * u, hz - .17), (hx + r, hy + .09 * u, hz - .17), .026 * u, .026 * u, (190, 40, 44), **kw)
     elif o["hat"] in ("crown", "crownlet"):
@@ -391,7 +402,7 @@ def floor(st, setting):
 
 # ---------- choreography: one function per kind of event ----------
 def A_flee(st, o):
-    for i, (who, z) in enumerate([("villager", 5.4), ("woman", 6.6), ("villager2", 8.0)]):
+    for i, (who, z) in enumerate([(o["a"], 5.4), (o["b"], 6.6), ("villager2", 8.0)]):
         x = 2.3 - ((st.t * (1.15 + .1 * i) + i * 1.6) % 4.6)
         human(st, x, z, who, "run", face=-1, offset=i * 2.1)
     rocks(st)
@@ -400,7 +411,7 @@ def A_flee(st, o):
 def A_swept(st, o):
     k = st.k
     front = -2.8 + 6.2 * min(1, k * 1.25)
-    for i, (who, x, z) in enumerate([("woman", -.2, 6.6), ("villager", .6, 5.6), ("villager2", 1.3, 7.4)]):
+    for i, (who, x, z) in enumerate([(o["b"], -.2, 6.6), (o["a"], .6, 5.6), ("villager2", 1.3, 7.4)]):
         if front < x:
             human(st, x + .5 * k, z, who, "run", face=1, offset=i * 2)
         else:
@@ -411,7 +422,7 @@ def A_swept(st, o):
 
 def A_mourn(st, o):
     human(st, -.75, 6.2, o["a"], "kneel", speed=.3)
-    human(st, .25, 5.4, "woman", "kneel", face=-1, speed=.35, offset=2)
+    human(st, .25, 5.4, o["b"], "kneel", face=-1, speed=.35, offset=2)
     human(st, 1.15, 7.4, "villager2", "think", face=-1, speed=.2)
     st.poly([(-.55, .02, 5.2), (.05, .02, 5.2), (-.1, .22, 5.2), (-.45, .2, 5.2)], (214, 208, 196))
     flakes(st, (150, 146, 144), 80, .35)
@@ -442,13 +453,13 @@ def A_build(st, o):
         block(st, .95 + (i % 2) * .48 - .2 * (i // 4), (i // 2) * .31, 6.8)
     for i, z in enumerate((5.6, 7.6)):
         x = -2.2 + ((st.t * .55 + i * 1.3) % 2.5)
-        info = human(st, x, z, ["villager", "villager2"][i], "carry", offset=i * 3)
+        info = human(st, x, z, [o["a"], o["b"]][i], "carry", offset=i * 3)
         block(st, x + .5, .98, z - .22, .17)
 
 
 def A_dig(st, o):
     for i, (x, z) in enumerate([(-.9, 5.8), (.5, 7.0)]):
-        info = human(st, x, z, ["villager", "villager2"][i], "dig", face=1 - 2 * i, speed=.8, offset=i * 2)
+        info = human(st, x, z, [o["a"], o["b"]][i], "dig", face=1 - 2 * i, speed=.8, offset=i * 2)
         hx, hy, hz = info["hand"]
         d = 1 - 2 * i
         st.limb((hx - .1 * d, hy + .2, hz), (hx + .35 * d, max(.05, hy - .5), hz), .025, .025, (112, 76, 46))
@@ -461,25 +472,25 @@ def A_dig(st, o):
 def A_meet(st, o):
     mx = -2.0 + 1.75 * min(1, st.k * 1.5)
     human(st, .65, 5.9, "rich", "think" if st.k < .55 else "stand", face=-1, speed=.4)
-    human(st, mx, 5.9, "mother", "run" if st.k < .66 else "embrace", face=1, speed=.8)
+    human(st, mx, 5.9, "mother" if o["region"] != "minang" else "minang_f", "run" if st.k < .66 else "embrace", face=1, speed=.8)
 
 
 def A_reject(st, o):
     k = min(1, max(0, (st.k - .3) * 2.6))
     human(st, .4, 5.9, "rich", "push", face=-1, speed=.3)
-    human(st, -.45 - .7 * k, 5.9, "mother", "flail" if 0 < k < 1 else ("kneel" if k >= 1 else "embrace"), face=1,
+    human(st, -.45 - .7 * k, 5.9, "mother" if o["region"] != "minang" else "minang_f", "flail" if 0 < k < 1 else ("kneel" if k >= 1 else "embrace"), face=1,
           spin=.5 * k if k < 1 else 0, speed=.6)
 
 
 def A_pray(st, o):
-    human(st, -.45, 5.8, "mother", "pray", face=1, speed=.5)
+    human(st, -.45, 5.8, "mother" if o["region"] != "minang" else "minang_f", "pray", face=1, speed=.5)
     lightning(st)
     flakes(st, (190, 210, 235), 140, 3.2, size=.012)
 
 
 def A_stone(st, o):
     s = min(1, st.k * 1.25)
-    human(st, 0, 5.4, "rich", "kneel", face=-1, speed=max(.02, 1 - s) * .8, stone=s, scale=1.15)
+    human(st, 0, 5.4, "rich" if o["region"] != "minang" else "minang_m", "kneel", face=-1, speed=max(.02, 1 - s) * .8, stone=s, scale=1.15)
     water(st, .12, left=-4, right=4, z=4.6, alpha=.7)
     if st.k < .8:
         lightning(st)
@@ -510,7 +521,7 @@ def A_sail(st, o):
 
 def A_komodo(st, o):
     komodo(st, 1.5 - 2.6 * st.k, 5.8, face=-1, scale=1.05)
-    human(st, -1.45, 8.2, "modern", "point", face=1, scale=.95)
+    human(st, -1.45, 8.2, o["a"], "point", face=1, scale=.95)
 
 
 def A_bite(st, o):
@@ -526,12 +537,12 @@ def A_bite(st, o):
 def A_dragonrun(st, o):
     komodo(st, -2.6 + ((st.t * 1.3) % 3.2), 6.0, face=1, scale=1.0)
     x = -.2 + ((st.t * 1.3) % 3.2) * .65
-    human(st, x, 7.2, "modern", "run", face=1)
+    human(st, x, 7.2, o["a"], "run", face=1)
 
 
 def A_celebrate(st, o):
     for i, (x, z) in enumerate([(-.9, 6.2), (0, 5.5), (.95, 7.0)]):
-        human(st, x, z, [o["a"], o["b"], "woman"][i], "celebrate", offset=i * 1.7, speed=.8)
+        human(st, x, z, [o["a"], o["b"], o["a"]][i], "celebrate", offset=i * 1.7, speed=.8)
 
 
 def A_cold(st, o):
@@ -593,9 +604,9 @@ WET = {"queen", "sink", "sail"}  # these bring their own water instead of ground
 
 
 def cast(region):
-    if region == "greek":
-        return {"a": "greek", "b": "greek"}
-    return {"a": "villager", "b": "woman"}
+    people = {"greek": ("greek", "greek"), "jawa": ("jawa_m", "jawa_f"), "minang": ("minang_m", "minang_f"),
+              "ntt": ("ntt_m", "ntt_f")}.get(region, ("villager", "woman"))
+    return {"a": people[0], "b": people[1], "region": region}
 
 
 def draw(img, act, setting, region, t, k):
