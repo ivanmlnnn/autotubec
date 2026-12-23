@@ -75,7 +75,7 @@ def act(text, setting, title=""):
 
 def region(*texts):
     text = " ".join(map(str, texts)).lower()
-    for name, pattern in (("greek", r"yunani|medusa|perseus|atlantis|plato|zeus|olimpus|romawi"),
+    for name, pattern in (("greek", r"yunani|medusa|perseus|atlantis|plato|zeus|olimpus|romawi|pompeii|troya|homer"),
                           ("minang", r"minang|sumatra barat|malin|padang"),
                           ("ntt", r"komodo|nusa tenggara|flores|kelimutu|sumbawa|tambora"),
                           ("jawa", r"jawa|borobudur|prambanan|nyi roro|merapi|yogya|jonggrang|sunda|tangkuban|bandung|banten")):

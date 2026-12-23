@@ -1014,5 +1014,759 @@
     "watch"
    ]
   ]
+ },
+ {
+  "id": "pompeii",
+  "title": "Kota yang Terkubur dalam Sehari",
+  "category": "Legenda dan sejarah",
+  "scenes": [
+   [
+    "Sebuah kota Romawi terkubur dalam sehari.",
+    "idle",
+    "volcano",
+    "flee"
+   ],
+   [
+    "Namanya Pompeii, di dekat Gunung Vesuvius, Italia.",
+    "idle",
+    "mountain",
+    "watch"
+   ],
+   [
+    "Pada tahun tujuh puluh sembilan Masehi, Vesuvius meletus.",
+    "idle",
+    "volcano",
+    "boom"
+   ],
+   [
+    "Abu dan batu apung menghujani kota selama berjam-jam.",
+    "idle",
+    "night",
+    "flee"
+   ],
+   [
+    "Lalu awan panas menyapu sisa permukiman.",
+    "idle",
+    "village",
+    "swept"
+   ],
+   [
+    "Ribuan orang tewas atau tidak sempat menyelamatkan diri.",
+    "idle",
+    "village",
+    "mourn"
+   ],
+   [
+    "Lapisan abu justru mengawetkan rumah, jalan, dan lukisan dinding.",
+    "idle",
+    "temple",
+    "dig"
+   ],
+   [
+    "Penggalian modern dimulai berabad-abad kemudian.",
+    "idle",
+    "temple",
+    "dig"
+   ],
+   [
+    "Bayangkan hidup biasa yang berhenti mendadak di satu pagi yang cerah.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Dari sana kita belajar, gunung api harus selalu dihormati.",
+    "idle",
+    "volcano",
+    "watch"
+   ],
+   [
+    "Pompeii kini menjadi salah satu situs arkeologi paling terkenal di dunia.",
+    "idle",
+    "temple",
+    "celebrate"
+   ]
+  ]
+ },
+ {
+  "id": "titanic",
+  "title": "Kapal Tak Tenggelam yang Tenggelam",
+  "category": "Legenda dan sejarah",
+  "scenes": [
+   [
+    "Kapal yang disebut tak bisa tenggelam itu tenggelam.",
+    "idle",
+    "sea",
+    "sink"
+   ],
+   [
+    "Titanic berlayar dari Inggris menuju New York pada April 1912.",
+    "idle",
+    "sea",
+    "sail"
+   ],
+   [
+    "Pada malam hari, kapal menabrak gunung es di Samudra Atlantik.",
+    "idle",
+    "night",
+    "boom"
+   ],
+   [
+    "Air masuk ke beberapa kompartemen sekaligus.",
+    "idle",
+    "sea",
+    "sink"
+   ],
+   [
+    "Sekoci tidak cukup untuk semua penumpang.",
+    "idle",
+    "night",
+    "mourn"
+   ],
+   [
+    "Lebih dari seribu lima ratus orang meninggal.",
+    "idle",
+    "night",
+    "mourn"
+   ],
+   [
+    "Bangkai kapalnya baru ditemukan pada tahun 1985.",
+    "idle",
+    "deep",
+    "dive"
+   ],
+   [
+    "Ia terbaring di dasar laut, sekitar empat kilometer di bawah permukaan.",
+    "idle",
+    "deep",
+    "dive"
+   ],
+   [
+    "Malam itu para penumpang masih berharap pertolongan segera datang.",
+    "idle",
+    "night",
+    "watch"
+   ],
+   [
+    "Dari tragedi itulah lahir kewajiban sekoci untuk semua penumpang.",
+    "idle",
+    "sea",
+    "watch"
+   ],
+   [
+    "Tragedi ini mengubah aturan keselamatan pelayaran dunia.",
+    "idle",
+    "sea",
+    "watch"
+   ]
+  ]
+ },
+ {
+  "id": "giza",
+  "title": "Bangunan Tertinggi Selama Ribuan Tahun",
+  "category": "Legenda dan sejarah",
+  "scenes": [
+   [
+    "Selama ribuan tahun, tidak ada bangunan yang lebih tinggi.",
+    "idle",
+    "temple",
+    "watch"
+   ],
+   [
+    "Itulah Piramida Agung di Giza, Mesir.",
+    "idle",
+    "temple",
+    "watch"
+   ],
+   [
+    "Piramida ini dibangun sekitar empat setengah milenium lalu.",
+    "idle",
+    "temple",
+    "build"
+   ],
+   [
+    "Ia dibuat untuk Firaun Khufu.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Jutaan blok batu disusun dengan sangat presisi.",
+    "idle",
+    "temple",
+    "build"
+   ],
+   [
+    "Penelitian menunjukkan pekerjanya adalah tenaga terampil yang dibayar dan diberi makan.",
+    "idle",
+    "village",
+    "build"
+   ],
+   [
+    "Mereka bukan budak, seperti yang sering digambarkan film.",
+    "idle",
+    "temple",
+    "watch"
+   ],
+   [
+    "Bagaimana persisnya batu diangkat, masih menjadi bahan penelitian.",
+    "idle",
+    "temple",
+    "dig"
+   ],
+   [
+    "Setiap blok beratnya bisa mencapai beberapa ton.",
+    "idle",
+    "temple",
+    "build"
+   ],
+   [
+    "Itulah bukti organisasi kerja yang luar biasa pada zamannya.",
+    "idle",
+    "temple",
+    "celebrate"
+   ],
+   [
+    "Piramida ini bertahan lebih dari empat ribu tahun.",
+    "idle",
+    "temple",
+    "celebrate"
+   ]
+  ]
+ },
+ {
+  "id": "aceh",
+  "title": "Pagi Ketika Laut Menyapu Aceh",
+  "category": "Tragedi alam",
+  "scenes": [
+   [
+    "Pagi itu, laut tiba-tiba surut.",
+    "idle",
+    "sea",
+    "watch"
+   ],
+   [
+    "Pada 26 Desember 2004, gempa besar mengguncang lepas pantai Sumatra.",
+    "idle",
+    "sea",
+    "boom"
+   ],
+   [
+    "Kekuatannya mencapai sekitar sembilan magnitudo.",
+    "idle",
+    "volcano",
+    "boom"
+   ],
+   [
+    "Beberapa menit kemudian, tsunami menerjang pesisir Aceh.",
+    "idle",
+    "tsunami",
+    "swept"
+   ],
+   [
+    "Gelombangnya menyapu rumah, jalan, dan seluruh kampung.",
+    "idle",
+    "tsunami",
+    "swept"
+   ],
+   [
+    "Ratusan ribu orang di banyak negara kehilangan nyawa.",
+    "idle",
+    "village",
+    "mourn"
+   ],
+   [
+    "Dunia mengirim bantuan ke wilayah yang terdampak.",
+    "idle",
+    "village",
+    "celebrate"
+   ],
+   [
+    "Setelah itu, Indonesia membangun sistem peringatan dini tsunami.",
+    "idle",
+    "sea",
+    "dig"
+   ],
+   [
+    "Banyak keluarga kehilangan rumah dan orang yang mereka cintai dalam hitungan menit.",
+    "idle",
+    "village",
+    "mourn"
+   ],
+   [
+    "Kenangan itu kini diingat setiap tahun sebagai pengingat untuk bersiap.",
+    "idle",
+    "sea",
+    "watch"
+   ],
+   [
+    "Kenali tanda alam: jika laut surut mendadak, segera menjauh ke tempat tinggi.",
+    "idle",
+    "mountain",
+    "flee"
+   ]
+  ]
+ },
+ {
+  "id": "jormungandr",
+  "title": "Ular yang Melingkari Dunia",
+  "category": "Mitologi dunia",
+  "scenes": [
+   [
+    "Seekor ular begitu besar hingga melingkari dunia.",
+    "idle",
+    "sea",
+    "sink"
+   ],
+   [
+    "Dalam mitologi Nordik, namanya Jormungandr.",
+    "idle",
+    "night",
+    "watch"
+   ],
+   [
+    "Ia anak dari dewa licik Loki.",
+    "idle",
+    "mountain",
+    "watch"
+   ],
+   [
+    "Dewa Odin melemparkannya ke laut.",
+    "idle",
+    "sea",
+    "reject"
+   ],
+   [
+    "Di sana ia tumbuh hingga menggigit ekornya sendiri.",
+    "idle",
+    "deep",
+    "sink"
+   ],
+   [
+    "Dewa Thor menjadi musuh bebuyutannya.",
+    "idle",
+    "mountain",
+    "hero"
+   ],
+   [
+    "Menurut ramalan, mereka bertarung saat Ragnarok.",
+    "idle",
+    "night",
+    "hero"
+   ],
+   [
+    "Thor menang, tetapi racun ular itu membunuhnya.",
+    "idle",
+    "night",
+    "mourn"
+   ],
+   [
+    "Para penutur kisah menggambarkannya sebagai gambaran kekuatan alam yang tak terkendali.",
+    "idle",
+    "deep",
+    "watch"
+   ],
+   [
+    "Kisah ini diceritakan para pelaut Nordik di malam yang panjang dan dingin.",
+    "idle",
+    "night",
+    "watch"
+   ],
+   [
+    "Bagi mereka, laut adalah sumber hidup sekaligus ancaman.",
+    "idle",
+    "sea",
+    "sail"
+   ],
+   [
+    "Ini mitologi, bukan sejarah.",
+    "idle",
+    "mountain",
+    "watch"
+   ]
+  ]
+ },
+ {
+  "id": "dewisri",
+  "title": "Dewi Padi dari Tanah Jawa",
+  "category": "Mitologi Indonesia",
+  "scenes": [
+   [
+    "Sebutir padi pernah dianggap sebagai tubuh seorang dewi.",
+    "idle",
+    "village",
+    "pray"
+   ],
+   [
+    "Dalam kepercayaan Jawa dan Sunda, ia dikenal sebagai Dewi Sri.",
+    "idle",
+    "village",
+    "queen"
+   ],
+   [
+    "Ia dipercaya sebagai dewi padi dan kesuburan.",
+    "idle",
+    "village",
+    "queen"
+   ],
+   [
+    "Petani zaman dulu menggelar ritual sebelum menanam.",
+    "idle",
+    "village",
+    "pray"
+   ],
+   [
+    "Padi pertama yang dipanen sering diperlakukan istimewa.",
+    "idle",
+    "forest",
+    "celebrate"
+   ],
+   [
+    "Sebagian lumbung dihias untuk menghormatinya.",
+    "idle",
+    "village",
+    "build"
+   ],
+   [
+    "Cerita tentangnya berbeda-beda di tiap daerah.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Ini kepercayaan tradisional, bukan fakta ilmiah.",
+    "idle",
+    "forest",
+    "watch"
+   ],
+   [
+    "Di beberapa desa, upacara panen masih digelar sampai kini.",
+    "idle",
+    "village",
+    "celebrate"
+   ],
+   [
+    "Warga berkumpul untuk bersyukur atas hasil bumi.",
+    "idle",
+    "village",
+    "celebrate"
+   ],
+   [
+    "Tradisi seperti ini menyatukan masyarakat.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Tetapi ia menunjukkan betapa petani menghargai makanan.",
+    "idle",
+    "village",
+    "celebrate"
+   ]
+  ]
+ },
+ {
+  "id": "maninjau",
+  "title": "Danau Cantik dari Letusan Purba",
+  "category": "Misteri dan fakta unik",
+  "scenes": [
+   [
+    "Danau ini lahir dari letusan gunung api purba.",
+    "idle",
+    "volcano",
+    "flee"
+   ],
+   [
+    "Namanya Danau Maninjau, di Sumatra Barat.",
+    "idle",
+    "lake",
+    "watch"
+   ],
+   [
+    "Cekungannya adalah kaldera yang terbentuk puluhan ribu tahun lalu.",
+    "idle",
+    "volcano",
+    "boom"
+   ],
+   [
+    "Dindingnya menjulang mengelilingi air yang tenang.",
+    "idle",
+    "lake",
+    "watch"
+   ],
+   [
+    "Jalan menuju danau memiliki empat puluh empat tikungan.",
+    "idle",
+    "mountain",
+    "travel"
+   ],
+   [
+    "Warga sekitar menanam padi dan memelihara ikan.",
+    "idle",
+    "village",
+    "dig"
+   ],
+   [
+    "Kadang terlalu banyak keramba membuat ikan mati massal.",
+    "idle",
+    "lake",
+    "mourn"
+   ],
+   [
+    "Menjaga danau berarti menjaga mata pencaharian mereka.",
+    "idle",
+    "lake",
+    "watch"
+   ],
+   [
+    "Di tepinya berdiri rumah-rumah adat yang memantul di permukaan air.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Kabut pagi sering turun menyelimuti lereng yang hijau.",
+    "idle",
+    "forest",
+    "watch"
+   ],
+   [
+    "Banyak penyair dan penulis terinspirasi oleh pemandangannya.",
+    "idle",
+    "lake",
+    "celebrate"
+   ],
+   [
+    "Keindahan seperti ini perlu dirawat bersama.",
+    "idle",
+    "lake",
+    "celebrate"
+   ]
+  ]
+ },
+ {
+  "id": "bermuda",
+  "title": "Misteri Segitiga Bermuda",
+  "category": "Misteri dan fakta unik",
+  "scenes": [
+   [
+    "Konon kapal dan pesawat hilang di sini tanpa jejak.",
+    "idle",
+    "sea",
+    "sink"
+   ],
+   [
+    "Itulah cerita tentang Segitiga Bermuda di Samudra Atlantik.",
+    "idle",
+    "sea",
+    "sail"
+   ],
+   [
+    "Cerita ini populer lewat buku dan film sejak pertengahan abad lalu.",
+    "idle",
+    "night",
+    "watch"
+   ],
+   [
+    "Namun penelaahan catatan menunjukkan hilangnya kapal di sana tidak lebih sering.",
+    "idle",
+    "sea",
+    "watch"
+   ],
+   [
+    "Perbandingannya dengan wilayah laut lain yang sama ramainya.",
+    "idle",
+    "sea",
+    "watch"
+   ],
+   [
+    "Cuaca buruk dan kesalahan manusia menjelaskan banyak kasus.",
+    "idle",
+    "night",
+    "boom"
+   ],
+   [
+    "Sebagian cerita ternyata dilebih-lebihkan.",
+    "idle",
+    "night",
+    "watch"
+   ],
+   [
+    "Beberapa kasus lain memang minim catatan.",
+    "idle",
+    "sea",
+    "dig"
+   ],
+   [
+    "Lembaga pelayaran dan penjaga pantai juga tidak menemukan hal yang ganjil.",
+    "idle",
+    "sea",
+    "watch"
+   ],
+   [
+    "Jadi pelajarannya, selalu periksa sumber sebelum percaya.",
+    "idle",
+    "night",
+    "watch"
+   ],
+   [
+    "Jadi misteri ini lebih banyak mitos daripada fakta.",
+    "idle",
+    "sea",
+    "watch"
+   ]
+  ]
+ },
+ {
+  "id": "troya",
+  "title": "Kota Troya, Dongeng atau Nyata",
+  "category": "Mitologi dunia",
+  "scenes": [
+   [
+    "Kota dalam dongeng itu ternyata punya reruntuhan nyata.",
+    "idle",
+    "temple",
+    "dig"
+   ],
+   [
+    "Troya terkenal lewat kisah Perang Troya.",
+    "idle",
+    "temple",
+    "hero"
+   ],
+   [
+    "Dalam mitos Yunani, perang bermula dari Helen yang dibawa Paris.",
+    "idle",
+    "sea",
+    "hero"
+   ],
+   [
+    "Pasukan Yunani menyelinap lewat kuda kayu raksasa.",
+    "idle",
+    "village",
+    "build"
+   ],
+   [
+    "Itu cerita dari puisi epik Homer, bukan catatan sejarah.",
+    "idle",
+    "temple",
+    "watch"
+   ],
+   [
+    "Pada abad kesembilan belas, Heinrich Schliemann menggali di Hisarlik, Turki.",
+    "idle",
+    "temple",
+    "dig"
+   ],
+   [
+    "Ia menemukan banyak lapisan kota kuno yang bertumpuk.",
+    "idle",
+    "temple",
+    "dig"
+   ],
+   [
+    "Para ahli masih berdebat, lapisan mana yang cocok dengan kisah itu.",
+    "idle",
+    "temple",
+    "watch"
+   ],
+   [
+    "Di lapisan-lapisan itu terlihat tanda kebakaran dan pembangunan kembali.",
+    "idle",
+    "temple",
+    "dig"
+   ],
+   [
+    "Itu menunjukkan bahwa kota ini memang pernah mengalami masa sulit.",
+    "idle",
+    "temple",
+    "watch"
+   ],
+   [
+    "Kuda kayunya hanya ada di cerita.",
+    "idle",
+    "village",
+    "watch"
+   ]
+  ]
+ },
+ {
+  "id": "machu",
+  "title": "Kota Awan yang Disembunyikan Gunung",
+  "category": "Legenda dan sejarah",
+  "scenes": [
+   [
+    "Kota ini tersembunyi di antara awan.",
+    "idle",
+    "mountain",
+    "watch"
+   ],
+   [
+    "Namanya Machu Picchu, di pegunungan Andes, Peru.",
+    "idle",
+    "mountain",
+    "watch"
+   ],
+   [
+    "Suku Inca membangunnya pada abad kelima belas.",
+    "idle",
+    "temple",
+    "build"
+   ],
+   [
+    "Batu-batunya disusun rapat tanpa semen.",
+    "idle",
+    "temple",
+    "build"
+   ],
+   [
+    "Teras-teras pertaniannya menahan longsor di lereng curam.",
+    "idle",
+    "mountain",
+    "dig"
+   ],
+   [
+    "Tidak lama kemudian, kota itu ditinggalkan.",
+    "idle",
+    "night",
+    "watch"
+   ],
+   [
+    "Penyebab pastinya belum sepenuhnya jelas.",
+    "idle",
+    "forest",
+    "watch"
+   ],
+   [
+    "Pada 1911, Hiram Bingham memperkenalkannya ke dunia luar.",
+    "idle",
+    "forest",
+    "travel"
+   ],
+   [
+    "Pekerja menyeret batu ke lereng yang sangat curam.",
+    "idle",
+    "mountain",
+    "build"
+   ],
+   [
+    "Sampai sekarang pengunjung terpukau oleh ketelitiannya.",
+    "idle",
+    "temple",
+    "celebrate"
+   ],
+   [
+    "Kota ini mengingatkan kemampuan manusia membangun di tempat yang sulit.",
+    "idle",
+    "mountain",
+    "watch"
+   ],
+   [
+    "Kini Machu Picchu menjadi Warisan Dunia.",
+    "idle",
+    "mountain",
+    "celebrate"
+   ]
+  ]
  }
 ]
