@@ -1016,152 +1016,6 @@
   ]
  },
  {
-  "id": "pompeii",
-  "title": "Kota yang Terkubur dalam Sehari",
-  "category": "Legenda dan sejarah",
-  "scenes": [
-   [
-    "Sebuah kota Romawi terkubur dalam sehari.",
-    "idle",
-    "volcano",
-    "flee"
-   ],
-   [
-    "Namanya Pompeii, di dekat Gunung Vesuvius, Italia.",
-    "idle",
-    "mountain",
-    "watch"
-   ],
-   [
-    "Pada tahun tujuh puluh sembilan Masehi, Vesuvius meletus.",
-    "idle",
-    "volcano",
-    "boom"
-   ],
-   [
-    "Abu dan batu apung menghujani kota selama berjam-jam.",
-    "idle",
-    "night",
-    "flee"
-   ],
-   [
-    "Lalu awan panas menyapu sisa permukiman.",
-    "idle",
-    "village",
-    "swept"
-   ],
-   [
-    "Ribuan orang tewas atau tidak sempat menyelamatkan diri.",
-    "idle",
-    "village",
-    "mourn"
-   ],
-   [
-    "Lapisan abu justru mengawetkan rumah, jalan, dan lukisan dinding.",
-    "idle",
-    "temple",
-    "dig"
-   ],
-   [
-    "Penggalian modern dimulai berabad-abad kemudian.",
-    "idle",
-    "temple",
-    "dig"
-   ],
-   [
-    "Bayangkan hidup biasa yang berhenti mendadak di satu pagi yang cerah.",
-    "idle",
-    "village",
-    "watch"
-   ],
-   [
-    "Dari sana kita belajar, gunung api harus selalu dihormati.",
-    "idle",
-    "volcano",
-    "watch"
-   ],
-   [
-    "Pompeii kini menjadi salah satu situs arkeologi paling terkenal di dunia.",
-    "idle",
-    "temple",
-    "celebrate"
-   ]
-  ]
- },
- {
-  "id": "titanic",
-  "title": "Kapal Tak Tenggelam yang Tenggelam",
-  "category": "Legenda dan sejarah",
-  "scenes": [
-   [
-    "Kapal yang disebut tak bisa tenggelam itu tenggelam.",
-    "idle",
-    "sea",
-    "sink"
-   ],
-   [
-    "Titanic berlayar dari Inggris menuju New York pada April 1912.",
-    "idle",
-    "sea",
-    "sail"
-   ],
-   [
-    "Pada malam hari, kapal menabrak gunung es di Samudra Atlantik.",
-    "idle",
-    "night",
-    "boom"
-   ],
-   [
-    "Air masuk ke beberapa kompartemen sekaligus.",
-    "idle",
-    "sea",
-    "sink"
-   ],
-   [
-    "Sekoci tidak cukup untuk semua penumpang.",
-    "idle",
-    "night",
-    "mourn"
-   ],
-   [
-    "Lebih dari seribu lima ratus orang meninggal.",
-    "idle",
-    "night",
-    "mourn"
-   ],
-   [
-    "Bangkai kapalnya baru ditemukan pada tahun 1985.",
-    "idle",
-    "deep",
-    "dive"
-   ],
-   [
-    "Ia terbaring di dasar laut, sekitar empat kilometer di bawah permukaan.",
-    "idle",
-    "deep",
-    "dive"
-   ],
-   [
-    "Malam itu para penumpang masih berharap pertolongan segera datang.",
-    "idle",
-    "night",
-    "watch"
-   ],
-   [
-    "Dari tragedi itulah lahir kewajiban sekoci untuk semua penumpang.",
-    "idle",
-    "sea",
-    "watch"
-   ],
-   [
-    "Tragedi ini mengubah aturan keselamatan pelayaran dunia.",
-    "idle",
-    "sea",
-    "watch"
-   ]
-  ]
- },
- {
   "id": "giza",
   "title": "Bangunan Tertinggi Selama Ribuan Tahun",
   "category": "Legenda dan sejarah",
@@ -1466,85 +1320,6 @@
   ]
  },
  {
-  "id": "maninjau",
-  "title": "Danau Cantik dari Letusan Purba",
-  "category": "Misteri dan fakta unik",
-  "scenes": [
-   [
-    "Danau ini lahir dari letusan gunung api purba.",
-    "idle",
-    "volcano",
-    "flee"
-   ],
-   [
-    "Namanya Danau Maninjau, di Sumatra Barat.",
-    "idle",
-    "lake",
-    "watch"
-   ],
-   [
-    "Cekungannya adalah kaldera yang terbentuk puluhan ribu tahun lalu.",
-    "idle",
-    "volcano",
-    "boom"
-   ],
-   [
-    "Dindingnya menjulang mengelilingi air yang tenang.",
-    "idle",
-    "lake",
-    "watch"
-   ],
-   [
-    "Jalan menuju danau memiliki empat puluh empat tikungan.",
-    "idle",
-    "mountain",
-    "travel"
-   ],
-   [
-    "Warga sekitar menanam padi dan memelihara ikan.",
-    "idle",
-    "village",
-    "dig"
-   ],
-   [
-    "Kadang terlalu banyak keramba membuat ikan mati massal.",
-    "idle",
-    "lake",
-    "mourn"
-   ],
-   [
-    "Menjaga danau berarti menjaga mata pencaharian mereka.",
-    "idle",
-    "lake",
-    "watch"
-   ],
-   [
-    "Di tepinya berdiri rumah-rumah adat yang memantul di permukaan air.",
-    "idle",
-    "village",
-    "watch"
-   ],
-   [
-    "Kabut pagi sering turun menyelimuti lereng yang hijau.",
-    "idle",
-    "forest",
-    "watch"
-   ],
-   [
-    "Banyak penyair dan penulis terinspirasi oleh pemandangannya.",
-    "idle",
-    "lake",
-    "celebrate"
-   ],
-   [
-    "Keindahan seperti ini perlu dirawat bersama.",
-    "idle",
-    "lake",
-    "celebrate"
-   ]
-  ]
- },
- {
   "id": "bermuda",
   "title": "Misteri Segitiga Bermuda",
   "category": "Misteri dan fakta unik",
@@ -1766,6 +1541,493 @@
     "idle",
     "mountain",
     "celebrate"
+   ]
+  ]
+ },
+ {
+  "id": "krakatau2018",
+  "title": "Tsunami Tanpa Peringatan di Selat Sunda",
+  "category": "Tragedi alam",
+  "scenes": [
+   [
+    "Tsunami ini datang tanpa didahului gempa.",
+    "idle",
+    "sea",
+    "boom"
+   ],
+   [
+    "Malam 22 Desember 2018, Anak Krakatau mengalami longsor besar.",
+    "idle",
+    "volcano",
+    "flee"
+   ],
+   [
+    "Sebagian tubuh gunung itu runtuh ke laut.",
+    "idle",
+    "volcano",
+    "flee"
+   ],
+   [
+    "Longsoran tersebut mendorong air hingga membentuk gelombang.",
+    "idle",
+    "tsunami",
+    "swept"
+   ],
+   [
+    "Gelombang menerjang pantai Banten dan Lampung saat warga tidak siap.",
+    "idle",
+    "tsunami",
+    "swept"
+   ],
+   [
+    "Lebih dari empat ratus orang meninggal dunia.",
+    "idle",
+    "village",
+    "mourn"
+   ],
+   [
+    "Peristiwa ini menunjukkan bahaya longsoran gunung api di bawah laut.",
+    "idle",
+    "volcano",
+    "watch"
+   ],
+   [
+    "Setelah itu, pemantauan gunung api dan sistem peringatan terus diperkuat.",
+    "idle",
+    "mountain",
+    "watch"
+   ],
+   [
+    "Warga pesisir perlu tahu tanda alam dan jalur evakuasi.",
+    "idle",
+    "sea",
+    "flee"
+   ],
+   [
+    "Kesiapsiagaan adalah perlindungan paling awal.",
+    "idle",
+    "village",
+    "watch"
+   ]
+  ]
+ },
+ {
+  "id": "pompeii",
+  "title": "Kota yang Terkubur Abu Dalam Sehari",
+  "category": "Legenda dan sejarah",
+  "scenes": [
+   [
+    "Kota ini terkubur dalam waktu singkat.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Namanya Pompeii, kota Romawi di dekat Gunung Vesuvius.",
+    "idle",
+    "mountain",
+    "watch"
+   ],
+   [
+    "Pada tahun 79 Masehi, Vesuvius meletus dahsyat.",
+    "idle",
+    "volcano",
+    "boom"
+   ],
+   [
+    "Abu dan batu apung jatuh menimpa kota selama berjam-jam.",
+    "idle",
+    "volcano",
+    "flee"
+   ],
+   [
+    "Banyak penduduk berusaha melarikan diri.",
+    "idle",
+    "village",
+    "flee"
+   ],
+   [
+    "Lalu aliran panas dari gunung menyapu kawasan itu.",
+    "idle",
+    "volcano",
+    "mourn"
+   ],
+   [
+    "Kota tertimbun hingga berabad-abad terlupakan.",
+    "idle",
+    "night",
+    "dig"
+   ],
+   [
+    "Penggalian modern menemukan rumah, jalan, dan lukisan dinding yang terjaga.",
+    "idle",
+    "village",
+    "dig"
+   ],
+   [
+    "Rongga di abu membantu para ahli merekonstruksi korbannya.",
+    "idle",
+    "temple",
+    "dig"
+   ],
+   [
+    "Pompeii kini menjadi jendela kehidupan Romawi kuno.",
+    "idle",
+    "temple",
+    "watch"
+   ]
+  ]
+ },
+ {
+  "id": "aceh2004",
+  "title": "Gelombang Raksasa Samudra Hindia",
+  "category": "Tragedi alam",
+  "scenes": [
+   [
+    "Pagi itu bumi bergetar sangat lama.",
+    "idle",
+    "sea",
+    "boom"
+   ],
+   [
+    "Tanggal 26 Desember 2004, gempa sangat besar mengguncang barat Sumatra.",
+    "idle",
+    "mountain",
+    "boom"
+   ],
+   [
+    "Dasar laut bergeser dan mendorong air ke atas.",
+    "idle",
+    "sea",
+    "watch"
+   ],
+   [
+    "Tsunami menerjang Aceh dalam waktu singkat.",
+    "idle",
+    "tsunami",
+    "swept"
+   ],
+   [
+    "Gelombangnya juga melintasi Samudra Hindia ke banyak negara.",
+    "idle",
+    "tsunami",
+    "swept"
+   ],
+   [
+    "Korban jiwa mencapai ratusan ribu orang.",
+    "idle",
+    "village",
+    "mourn"
+   ],
+   [
+    "Dunia mengirim bantuan untuk para penyintas.",
+    "idle",
+    "village",
+    "travel"
+   ],
+   [
+    "Aceh perlahan membangun rumah, sekolah, dan kehidupan baru.",
+    "idle",
+    "village",
+    "build"
+   ],
+   [
+    "Sistem peringatan tsunami kemudian dibangun di Samudra Hindia.",
+    "idle",
+    "sea",
+    "watch"
+   ],
+   [
+    "Kisah ini mengingatkan kita untuk selalu siap.",
+    "idle",
+    "sea",
+    "watch"
+   ]
+  ]
+ },
+ {
+  "id": "maninjau",
+  "title": "Danau Cantik Bekas Gunung Api",
+  "category": "Misteri dan fakta unik",
+  "scenes": [
+   [
+    "Danau ini dulunya adalah gunung api.",
+    "idle",
+    "lake",
+    "watch"
+   ],
+   [
+    "Namanya Maninjau, di Sumatra Barat.",
+    "idle",
+    "lake",
+    "watch"
+   ],
+   [
+    "Puluhan ribu tahun lalu, letusan besar membentuk cekungannya.",
+    "idle",
+    "volcano",
+    "boom"
+   ],
+   [
+    "Cekungan itu terisi air dan menjadi danau.",
+    "idle",
+    "lake",
+    "watch"
+   ],
+   [
+    "Dindingnya yang curam kini dikelilingi jalan berkelok.",
+    "idle",
+    "mountain",
+    "travel"
+   ],
+   [
+    "Orang menyebutnya Kelok Empat Puluh Empat.",
+    "idle",
+    "mountain",
+    "travel"
+   ],
+   [
+    "Masyarakat Minang juga mewariskan legenda Bujang Sembilan.",
+    "idle",
+    "night",
+    "pray"
+   ],
+   [
+    "Itu cerita rakyat, bukan catatan sejarah.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Danau ini menjadi sumber hidup bagi banyak nelayan.",
+    "idle",
+    "lake",
+    "sail"
+   ],
+   [
+    "Keindahannya lahir dari bencana yang sangat lama berlalu.",
+    "idle",
+    "lake",
+    "watch"
+   ],
+   [
+    "Kalau berkunjung, nikmati pemandangannya dari tepi danau dan jaga kebersihannya.",
+    "idle",
+    "lake",
+    "watch"
+   ]
+  ]
+ },
+ {
+  "id": "titanic",
+  "title": "Kapal Raksasa yang Dikira Tak Bisa Tenggelam",
+  "category": "Legenda dan sejarah",
+  "scenes": [
+   [
+    "Kapal ini disebut tak mungkin tenggelam.",
+    "idle",
+    "sea",
+    "sail"
+   ],
+   [
+    "Namanya Titanic, kapal penumpang terbesar pada zamannya.",
+    "idle",
+    "sea",
+    "sail"
+   ],
+   [
+    "April 1912, ia berlayar dari Inggris menuju New York.",
+    "idle",
+    "sea",
+    "sail"
+   ],
+   [
+    "Di malam yang dingin, kapal menabrak gunung es.",
+    "idle",
+    "night",
+    "boom"
+   ],
+   [
+    "Air masuk dan kapal mulai miring.",
+    "idle",
+    "sea",
+    "sink"
+   ],
+   [
+    "Sekoci tidak cukup untuk semua orang.",
+    "idle",
+    "sea",
+    "flee"
+   ],
+   [
+    "Lebih dari seribu lima ratus orang meninggal.",
+    "idle",
+    "sea",
+    "mourn"
+   ],
+   [
+    "Bangkai kapal baru ditemukan pada tahun 1985.",
+    "idle",
+    "deep",
+    "dive"
+   ],
+   [
+    "Ia terbaring di kedalaman sekitar tiga ribu delapan ratus meter.",
+    "idle",
+    "deep",
+    "dive"
+   ],
+   [
+    "Tragedi ini mengubah aturan keselamatan pelayaran.",
+    "idle",
+    "sea",
+    "watch"
+   ]
+  ]
+ },
+ {
+  "id": "cincinapi",
+  "title": "Indonesia di Atas Cincin Api",
+  "category": "Edukasi dan storytelling",
+  "scenes": [
+   [
+    "Indonesia berdiri di atas sabuk yang sangat aktif.",
+    "idle",
+    "mountain",
+    "watch"
+   ],
+   [
+    "Sabuk itu disebut Cincin Api Pasifik.",
+    "idle",
+    "sea",
+    "watch"
+   ],
+   [
+    "Bentuknya seperti tapal kuda sepanjang sekitar empat puluh ribu kilometer.",
+    "idle",
+    "sea",
+    "watch"
+   ],
+   [
+    "Di sana banyak lempeng bumi saling bertemu.",
+    "idle",
+    "volcano",
+    "boom"
+   ],
+   [
+    "Karena itulah gempa dan letusan sering terjadi.",
+    "idle",
+    "volcano",
+    "flee"
+   ],
+   [
+    "Indonesia memiliki lebih dari seratus gunung api aktif.",
+    "idle",
+    "volcano",
+    "watch"
+   ],
+   [
+    "Abu vulkanik menyuburkan tanah pertanian.",
+    "idle",
+    "forest",
+    "dig"
+   ],
+   [
+    "Namun bahayanya tetap nyata.",
+    "idle",
+    "village",
+    "flee"
+   ],
+   [
+    "Pemantauan dan latihan evakuasi bisa menyelamatkan banyak nyawa.",
+    "idle",
+    "village",
+    "travel"
+   ],
+   [
+    "Jadi kenali risiko di sekitar tempat tinggalmu.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Pengetahuan kecil bisa jadi penyelamat besar.",
+    "idle",
+    "village",
+    "watch"
+   ]
+  ]
+ },
+ {
+  "id": "batumenangis",
+  "title": "Gadis yang Menangis Menjadi Batu",
+  "category": "Mitologi Indonesia",
+  "scenes": [
+   [
+    "Batu ini konon adalah seorang gadis yang menangis.",
+    "idle",
+    "mountain",
+    "stone"
+   ],
+   [
+    "Begitu legenda Batu Menangis dari Kalimantan.",
+    "idle",
+    "forest",
+    "watch"
+   ],
+   [
+    "Ia tinggal bersama ibunya yang miskin.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Ke mana-mana, sang ibu mengikutinya dengan sabar.",
+    "idle",
+    "village",
+    "travel"
+   ],
+   [
+    "Suatu hari sang gadis malu mengakui ibunya.",
+    "idle",
+    "village",
+    "reject"
+   ],
+   [
+    "Ibunya sangat sedih lalu berdoa.",
+    "idle",
+    "night",
+    "pray"
+   ],
+   [
+    "Menurut cerita, tubuh gadis itu perlahan membatu.",
+    "idle",
+    "forest",
+    "stone"
+   ],
+   [
+    "Air matanya terus menetes dari batu itu.",
+    "idle",
+    "night",
+    "stone"
+   ],
+   [
+    "Ini cerita rakyat yang mengajarkan hormat kepada orang tua.",
+    "idle",
+    "village",
+    "watch"
+   ],
+   [
+    "Pesannya sederhana: hargai ibumu selagi ada.",
+    "idle",
+    "village",
+    "meet"
+   ],
+   [
+    "Cerita seperti ini hidup dari mulut ke mulut di banyak daerah.",
+    "idle",
+    "village",
+    "watch"
    ]
   ]
  }

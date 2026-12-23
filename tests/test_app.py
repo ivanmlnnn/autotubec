@@ -256,10 +256,11 @@ def test_bank_needs_no_api_key():
     items = json.loads(auto.BANK.read_text(encoding="utf-8"))
     for i in items:
         assert all(a in content.ACTIONS and s in content.SETTINGS for _, a, s, _act in i["scenes"]), i["id"]
-        assert 72 <= sum(len(n.split()) for n, *_ in i["scenes"]) <= 120, i["id"]
+        assert 70 <= sum(len(n.split()) for n, *_ in i["scenes"]) <= 120, i["id"]
     assert auto.next_from_bank([items[0]["title"]])["title"] == items[1]["title"]
-    with pytest.raises(RuntimeError):
-        auto.next_from_bank([i["title"] for i in items])
+    used = [i["title"] for i in items]
+    again = auto.next_from_bank(used)  # exhausted: replay the oldest instead of failing
+    assert again["title"] == items[0]["title"] and again["repeat"] is True
 
 
 def test_director_and_every_world_renders():

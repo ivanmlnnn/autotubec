@@ -56,11 +56,15 @@ BANK = Path(__file__).resolve().parent.parent / "content/naskah.json"
 
 
 def next_from_bank(used):
-    for item in json.loads(BANK.read_text(encoding="utf-8")):
-        if item["title"] not in used:
-            return {"title": item["title"], "category": item["category"], "scenes": item["scenes"],
-                    "script": " ".join(s[0] for s in item["scenes"])}
-    raise RuntimeError("Bank naskah habis: tambahkan naskah baru di content/naskah.json")
+    items = json.loads(BANK.read_text(encoding="utf-8"))
+    fresh = [i for i in items if i["title"] not in used]
+    if fresh:
+        item, repeat = fresh[0], False
+    else:  # never stop the schedule: replay the script used longest ago
+        item, repeat = min(items, key=lambda i: max(n for n, t in enumerate(used) if t == i["title"])), True
+        print("::warning title=Naskah diulang::Stok naskah habis, memutar ulang " + item["title"])
+    return {"title": item["title"], "category": item["category"], "scenes": item["scenes"],
+            "script": " ".join(s[0] for s in item["scenes"]), "repeat": repeat}
 
 
 def main():
@@ -99,6 +103,8 @@ def main():
     shutil.copy(folder / "final.mp4", dest / "video.mp4")
     shutil.copy(folder / "thumbnail.jpg", dest / "thumbnail.jpg")
     text = describe(out)
+    if run_input.get("repeat"):
+        text = "PERHATIAN: NASKAH INI DIPUTAR ULANG (stok habis). Jangan unggah dua kali; tambah naskah baru.\n\n" + text
     (dest / "metadata.txt").write_text(text, encoding="utf-8")
     history.write_text(json.dumps((titles + [out["script"]["title"]])[-100:], ensure_ascii=False))
     sent = telegram(dest / "video.mp4", text)
