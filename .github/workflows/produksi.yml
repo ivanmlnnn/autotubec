@@ -34,12 +34,21 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: suara-id-news-tts-medium
       - name: Pasang alat
         run: |
           sudo apt-get update -q
           sudo apt-get install -y -q ffmpeg fonts-dejavu-core
           pip install -q -r requirements.txt piper-tts
-          python -m piper.download_voices id_ID-news_tts-medium --data-dir models
+          for i in 1 2 3 4 5; do
+            test -f models/id_ID-news_tts-medium.onnx && break
+            python -m piper.download_voices id_ID-news_tts-medium --data-dir models && break
+            echo "Unduh suara gagal (percobaan $i), mencoba lagi"; sleep $((i * 20))
+          done
+          test -f models/id_ID-news_tts-medium.onnx
       - uses: actions/cache@v4
         with:
           path: data/history.json
