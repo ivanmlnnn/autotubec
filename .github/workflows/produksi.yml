@@ -29,11 +29,11 @@ concurrency: produksi
 jobs:
   video:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
+        with: { python-version: "3.13" }
       - uses: actions/cache@v4
         with:
           path: models
@@ -41,8 +41,8 @@ jobs:
       - name: Pasang alat
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q ffmpeg fonts-dejavu-core
-          pip install -q -r requirements.txt piper-tts
+          sudo apt-get install -y -q ffmpeg fonts-dejavu-core libxi6 libxrender1 libxkbcommon0 libxxf86vm1 libsm6 libgl1 libegl1
+          pip install -q -r requirements.txt piper-tts bpy
           for i in 1 2 3 4 5; do
             test -f models/id_ID-news_tts-medium.onnx && break
             python -m piper.download_voices id_ID-news_tts-medium --data-dir models && break
@@ -59,6 +59,9 @@ jobs:
         env:
           DATA_DIR: data
           REQUIRE_VOICE: "1"
+          RENDERER: film
+          FILM_SCALE: "0.4"
+          FILM_SAMPLES: "10"
           TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'piper' }}
           PIPER_MODEL: models/id_ID-news_tts-medium.onnx
           LLM_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai

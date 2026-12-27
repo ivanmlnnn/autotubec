@@ -8,6 +8,7 @@ from app.registry import REGISTRY
 def env(tmp_path, monkeypatch):
     monkeypatch.setenv("DATA_DIR", str(tmp_path))
     monkeypatch.setenv("RENDER_SCALE", "0.25")
+    monkeypatch.setenv("RENDERER", "landscape")
     monkeypatch.setenv("ADMIN_PASSWORD", "rahasia-panjang-123")
     for k in ("LLM_BASE_URL", "LLM_MODEL", "PIPER_MODEL", "GOOGLE_CLIENT_ID", "SECRET_KEY"):
         monkeypatch.delenv(k, raising=False)

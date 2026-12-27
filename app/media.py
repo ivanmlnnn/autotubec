@@ -89,8 +89,19 @@ def animate(ctx):
     out = ctx.dir / "animation.mp4"
     mode = ctx.config.get("renderer", "auto")
     if mode == "auto":
-        mode = "stickman" if ctx.input.get("style") == "stickman" else "landscape"
+        if ctx.input.get("style") == "stickman":
+            mode = "stickman"
+        else:
+            try:
+                import bpy  # noqa: F401
+                mode = "film" if env("RENDERER", "film") == "film" else "landscape"
+            except Exception:
+                mode = "landscape"
     progress = lambda i, n: ctx.log(f"Adegan {i}/{n} selesai")
+    if mode == "film":
+        from blender import film  # noqa: real 3D (bpy + Cycles)
+        film.render(shots, durations, out, progress)
+        return {"renderer": "film-3d-bpy", "file": out.name, "settings": [s["setting"] for s in shots]}
     if mode == "landscape":
         landscape.render(shots, durations, out, progress)
         return {"renderer": "lanskap-3d", "file": out.name, "settings": [s["setting"] for s in shots]}
@@ -158,9 +169,9 @@ def sfx(ctx):
         n = int(SR * .35)
         x = np.linspace(0, 1, n)
         if i == 0:  # hook impact
-            fx = np.sin(2 * np.pi * (110 - 60 * x) * x * .35) * np.exp(-5 * x) * .8
+            fx = np.sin(2 * np.pi * (90 - 50 * x) * x * .35) * np.exp(-5 * x) * .55
         else:  # whoosh
-            fx = np.convolve(rng.uniform(-1, 1, n), np.ones(12) / 12, "same") * np.sin(np.pi * x) ** 2 * .5
+            fx = np.convolve(rng.uniform(-1, 1, n), np.ones(12) / 12, "same") * np.sin(np.pi * x) ** 2 * .22
         start = int(SR * t)
         end = min(len(track), start + n)
         track[start:end] += fx[:end - start]
@@ -178,8 +189,8 @@ def music(ctx):
         size = min(bar, n - start)
         ts = np.arange(size) / SR
         fade = np.minimum(1, ts / .6) * np.clip((size / SR - ts) / .6, 0, 1)
-        out[start:start + size] = sum(np.sin(2 * np.pi * f * ts) for f in chords[k % 4]) / 3 * fade
-    write_wav(ctx.dir / "music.wav", out * .35)
+        out[start:start + size] = sum(np.sin(2 * np.pi * f * ts) + .35 * np.sin(2 * np.pi * f * .5 * ts) for f in chords[k % 4]) / 4 * fade * (.75 + .25 * np.sin(2 * np.pi * ts / 4))
+    write_wav(ctx.dir / "music.wav", out * .22)
     return {"file": "music.wav", "source": "disintesis lokal (orisinal)"}
 
 
@@ -189,11 +200,15 @@ def render(ctx):
     vo = ctx.need("voiceover")
     total = sum(vo["durations"])
     if vo["narrated"]:
-        mix = ("[1:a]asplit=2[v][key];[3:a][key]sidechaincompress=threshold=0.03:ratio=6[m];"
-               "[v][2:a][m]amix=inputs=3:duration=first:normalize=0,")
+        # clear speech first: cleanup + compress + presence, music low-passed and ducked hard under the voice
+        mix = ("[1:a]highpass=f=90,acompressor=threshold=0.08:ratio=3:attack=5:release=120,"
+               "equalizer=f=3200:t=q:w=1:g=3,volume=1.5,asplit=2[v][key];"
+               "[3:a]lowpass=f=1500,volume=.55[mu];[mu][key]sidechaincompress=threshold=0.015:ratio=12:attack=15:release=450[m];"
+               "[2:a]lowpass=f=4500,volume=.5[fx];"
+               "[v][fx][m]amix=inputs=3:duration=first:normalize=0,")
     else:
-        mix = "[1:a]anullsink;[2:a][3:a]amix=inputs=2:duration=longest:normalize=0,"
-    mix += "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]"
+        mix = "[1:a]anullsink;[2:a]lowpass=f=4500,volume=.5[fx];[3:a]lowpass=f=1500[mu];[fx][mu]amix=inputs=2:duration=longest:normalize=0,"
+    mix += "loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000[a]"
     out = ctx.dir / "final.mp4"
     # relative filenames with cwd: the ass filter cannot take arbitrary paths safely
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", "animation.mp4", "-i", "narration.wav", "-i", "sfx.wav",
