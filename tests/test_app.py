@@ -300,4 +300,4 @@ def test_regions_and_outfits():
     assert director.region("Candi Prambanan") == "jawa"
     assert director.region("Gunung biasa") == "nusantara"
     for r in ("jawa", "minang", "ntt", "greek", "nusantara"):
-        assert all(v in actors.OUTFITS for k, v in actors.cast(r).items() if k != "region")
+        assert all(v in actors.OUTFITS for k, v in actors.cast(r).items() if k not in ("region", "variant"))
