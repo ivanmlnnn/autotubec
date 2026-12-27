@@ -60,8 +60,9 @@ jobs:
           DATA_DIR: data
           REQUIRE_VOICE: "1"
           RENDERER: film
-          FILM_SCALE: "0.4"
-          FILM_SAMPLES: "10"
+          FILM_SCALE: "0.32"
+          FILM_SAMPLES: "8"
+          FILM_FPS: "12"
           TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'piper' }}
           PIPER_MODEL: models/id_ID-news_tts-medium.onnx
           LLM_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai

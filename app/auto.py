@@ -8,7 +8,7 @@ from .registry import REGISTRY
 from .server import seed
 
 
-def produce(run_input, timeout=2400):
+def produce(run_input, timeout=8400):
     seed()
     wid = db.one("SELECT id FROM workflows WHERE name='Produksi Shorts'")["id"]
     rid = engine.create_run(wid, run_input, REGISTRY)
