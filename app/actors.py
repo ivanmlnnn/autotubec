@@ -65,7 +65,7 @@ class Stage:
         self.img, self.t, self.k = img, t, k
         self.H, self.W = img.shape[:2]
         zoom = 1 + .06 * k
-        self.f, self.hor = self.W * 1.62 * zoom, self.H * .485
+        self.f, self.hor = self.W * 1.12 * zoom, self.H * .50
 
     def P(self, x, y, z):
         return (self.W / 2 + x * self.f / z, self.hor + (1.6 - y) * self.f / z)
@@ -381,16 +381,23 @@ FLOORS = {"volcano": (58, 40, 36), "mountain": (84, 104, 60), "sea": (196, 168, 
 
 def floor(st, setting):
     base = np.asarray(FLOORS[setting], np.float32)
-    xs = np.linspace(-4, 4, 30)
+    xs = np.linspace(-14, 14, 60)
     edge = [(x, .06 * math.sin(x * 2.3) + .03 * math.sin(x * 6.1), 10.5) for x in xs]
     y0 = int(st.P(0, .1, 10.5)[1])
     far = [st.P(*p) for p in edge]
+    orig = st.img.copy()
     polygon(st.img, far + [(st.W + 5, st.H), (-5, st.H)], base * .9)
+    top, band = max(0, y0 - 70), 150  # feather the far edge into the landscape
+    a = np.clip((np.arange(top, min(st.H, top + band)) - top) / band, 0, 1).astype(np.float32)[:, None, None] ** 1.5
+    seg = slice(top, top + len(a))
+    st.img[seg] = orig[seg] * (1 - a) + st.img[seg] * a
     rows = st.img[y0 + 12:]
     k = np.linspace(.0, 1, len(rows), dtype=np.float32)[:, None, None]
     rng = np.random.default_rng(2)
-    grain = np.repeat(np.repeat(rng.random((len(rows) // 9 + 1, st.W // 9 + 1)).astype(np.float32), 9, 0), 9, 1)
-    rows *= (1.02 - .42 * k) * (.9 + .2 * grain[:len(rows), :st.W, None])
+    small = rng.random((len(rows) // 3 + 2, st.W // 3 + 2)).astype(np.float32)
+    small = (small + np.roll(small, 1, 0) + np.roll(small, 1, 1) + np.roll(small, (1, 1), (0, 1))) / 4  # soften
+    grain = np.repeat(np.repeat(small, 3, 0), 3, 1)
+    rows *= (1.02 - .38 * k) * (.95 + .1 * grain[:len(rows), :st.W, None])
     for i in range(26):
         x, z = rng.uniform(-3, 3), rng.uniform(3.6, 10)
         if setting in ("forest", "mountain", "lake"):
@@ -421,10 +428,10 @@ def A_swept(st, o):
 
 
 def A_mourn(st, o):
-    human(st, -.75, 6.2, o["a"], "kneel", speed=.3)
-    human(st, .25, 5.4, o["b"], "kneel", face=-1, speed=.35, offset=2)
-    human(st, 1.15, 7.4, "villager2", "think", face=-1, speed=.2)
-    st.poly([(-.55, .02, 5.2), (.05, .02, 5.2), (-.1, .22, 5.2), (-.45, .2, 5.2)], (214, 208, 196))
+    human(st, -1.45, 6.6, o["a"], "kneel", speed=.3, scale=.92)
+    human(st, .35, 5.6, o["b"], "kneel", face=-1, speed=.35, offset=2, scale=.92)
+    human(st, 1.55, 7.6, "villager2", "think", face=-1, speed=.2)
+    st.poly([(-.55, .02, 6.1), (-.05, .02, 6.1), (-.15, .2, 6.1), (-.45, .18, 6.1)], (214, 208, 196))
     flakes(st, (150, 146, 144), 80, .35)
 
 
@@ -435,8 +442,18 @@ def A_boom(st, o):
 
 
 def A_watch(st, o):
-    human(st, -.75, 5.8, o["a"], "point", face=1)
-    human(st, .15, 7.0, o["b"], "think", face=1, offset=2, speed=.3)
+    v = o.get("variant", 0) % 4
+    if v == 0:  # two people, one points at the horizon
+        human(st, -1.3, 5.8, o["a"], "point", face=1)
+        human(st, .9, 7.2, o["b"], "think", face=-1, offset=2, speed=.3)
+    elif v == 1:  # one lone figure far away walking toward the scene
+        human(st, -2.2 + 3.4 * st.k, 8.4, o["a"], "walk", face=1, scale=.9)
+    elif v == 2:  # a small group looking on
+        for i, (x, z) in enumerate([(-1.7, 6.6), (-.2, 5.8), (1.4, 7.4)]):
+            human(st, x, z, [o["b"], o["a"], "villager2"][i], "think" if i == 1 else "stand", face=1 if x < .3 else -1,
+                  offset=i * 2, speed=.3)
+    else:  # one figure, close, pointing
+        human(st, 1.3, 5.2, o["a"], "point", face=-1, scale=1.05)
 
 
 def A_travel(st, o):
@@ -603,16 +620,16 @@ ACTS = {name[2:]: fn for name, fn in list(globals().items()) if name.startswith(
 WET = {"queen", "sink", "sail"}  # these bring their own water instead of ground
 
 
-def cast(region):
+def cast(region, variant=0):
     people = {"greek": ("greek", "greek"), "jawa": ("jawa_m", "jawa_f"), "minang": ("minang_m", "minang_f"),
               "ntt": ("ntt_m", "ntt_f")}.get(region, ("villager", "woman"))
-    return {"a": people[0], "b": people[1], "region": region}
+    return {"a": people[0], "b": people[1], "region": region, "variant": variant}
 
 
-def draw(img, act, setting, region, t, k):
+def draw(img, act, setting, region, t, k, variant=0):
     """Composite the acted-out scene onto a float RGB frame."""
     st = Stage(img, t, k)
     if act not in WET:
         floor(st, setting)
-    ACTS.get(act, A_watch)(st, cast(region))
+    ACTS.get(act, A_watch)(st, cast(region, variant))
     return img

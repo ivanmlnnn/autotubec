@@ -372,7 +372,7 @@ def compose(R, shot, move, k, t):
     if not act:
         return R.frame(shot["setting"], move, k, t).astype(np.float32)
     img = R.frame(shot["setting"], move, k, t, .08).astype(np.float32)
-    return actors.draw(img, act, shot["setting"], shot.get("region"), t, min(k, 1.0))
+    return actors.draw(img, act, shot["setting"], shot.get("region"), t, min(k, 1.0), shot.get("index", 0))
 
 
 def render(shots, durations, out_path, progress=None):
