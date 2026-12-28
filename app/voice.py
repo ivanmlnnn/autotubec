@@ -52,7 +52,7 @@ def edge(text, category, config, out: Path):
     async def go():
         await asyncio.wait_for(edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(out)), 60)
     last = None
-    for attempt in range(4):
+    for attempt in range(7):
         try:
             asyncio.run(go())
             if out.exists() and out.stat().st_size >= 1000:
@@ -60,7 +60,7 @@ def edge(text, category, config, out: Path):
             last = NodeError("edge-tts tidak menghasilkan audio")
         except Exception as e:
             last = e
-        time.sleep(2 + 3 * attempt)
+        time.sleep(3 + 5 * attempt)
     raise last
 
 
