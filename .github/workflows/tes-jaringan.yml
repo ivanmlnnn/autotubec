@@ -1,0 +1,22 @@
+name: Tes jaringan gambar AI
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  tes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Coba penyedia gambar
+        run: |
+          P="cinematic%20volcano%20eruption%20at%20sunset"
+          for u in \
+            "https://image.pollinations.ai/prompt/$P?width=512&height=896&seed=1&model=flux&nologo=true" \
+            "https://image.pollinations.ai/prompt/$P?width=512&height=896&seed=1" \
+            "https://gen.pollinations.ai/image/$P?width=512&height=896&seed=1&model=flux" \
+            "https://pollinations.ai/p/$P?width=512&height=896&seed=1" ; do
+            echo "== $u"
+            curl -s -m 120 -o /tmp/x.bin -w "status=%{http_code} type=%{content_type} size=%{size_download} time=%{time_total}\n" -A "Mozilla/5.0" "$u"
+            file /tmp/x.bin | cut -c1-120
+            head -c 200 /tmp/x.bin | tr -d '\n' | cut -c1-200; echo
+          done
