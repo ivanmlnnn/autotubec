@@ -95,7 +95,7 @@ def main():
     if env("REQUIRE_VOICE") and not vo["narrated"]:
         raise RuntimeError("Video tanpa suara: dubbing tidak aktif, hasil tidak dikirim")
     # GitHub annotation: visible on the run page and through the API
-    print(f"::notice title=Hasil::{out['script']['title']} | dubbing={vo['engine']} | durasi={vo['seconds']}s | "
+    print(f"::notice title=Hasil::{out['script']['title']} | dubbing={vo['engine']} | durasi={vo['seconds']}s | render={out.get('animate', {}).get('renderer')} | "
           f"QC={'lolos' if out['qc']['passed'] else 'gagal'}")
     dest = Path(env("OUT_DIR", "out"))
     dest.mkdir(exist_ok=True)
