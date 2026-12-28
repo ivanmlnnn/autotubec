@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from . import aiimage
 
 W, H, FPS = 1080, 1920, 30
-CLIP_MAX = 3.2
+CLIP_MAX = 3.7
 TRANS = .42
 PAD = 1.28  # source is resized to cover W*PAD x H*PAD so moves never reveal borders
 
