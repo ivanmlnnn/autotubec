@@ -55,6 +55,13 @@ def voiceover(ctx):
     speed = max(.8, min(1.2, float(ctx.config.get("speed") or 1)))
     if not engine:
         ctx.log("Tidak ada TTS. Video dibuat TANPA suara: isi GEMINI_API_KEY atau unggah rekaman.", "warn")
+    category = ctx.need("script")["category"]
+    if engine == "edge":  # natural neural voice; if the service is unreachable, fall back to Piper (one voice per video)
+        try:
+            voice.edge("Tes suara.", category, ctx.config, ctx.dir / "edge_probe.mp3")
+        except Exception as e:
+            engine = "piper" if (shutil.which(env("PIPER_BIN", "piper")) and env("PIPER_MODEL")) else None
+            ctx.log(f"Suara edge tidak bisa dipakai ({type(e).__name__}); pakai {engine or 'tanpa suara'}", "warn")
     parts, durations = [], []
     for s in shots:
         if engine:
@@ -62,7 +69,9 @@ def voiceover(ctx):
             wav = ctx.dir / f"tts_{s['index']}.wav"
             if not raw.exists():  # cached so a retry does not spend quota again
                 tmp = raw.with_suffix(".part.wav")
-                if engine == "gemini":
+                if engine == "edge":
+                    voice.edge(s["narration"], category, ctx.config, tmp)
+                elif engine == "gemini":
                     voice.gemini(s["narration"], name, style, tmp)
                 elif engine == "piper":
                     run([shutil.which(env("PIPER_BIN", "piper")), "--model", env("PIPER_MODEL"), "--output_file", tmp],
@@ -92,12 +101,33 @@ def animate(ctx):
         if ctx.input.get("style") == "stickman":
             mode = "stickman"
         else:
+            want = env("RENDERER", "reel")
+            if want == "reel":
+                mode = "reel"
+            else:
+                try:
+                    import bpy  # noqa: F401
+                    mode = "film" if want == "film" else "landscape"
+                except Exception:
+                    mode = "landscape"
+    progress = lambda i, n: ctx.log(f"Adegan {i}/{n} selesai")
+    if mode == "reel":
+        from . import reel
+
+        def proc_frame(shot, n):
+            R = landscape.Renderer(540, 960)
+            return landscape.compose(R, shot, "push", .5, 0.0)
+        try:
+            reel.render(shots, durations, out, progress, title=ctx.need("script")["title"], cache=ctx.dir,
+                        log=ctx.log, fallback_frame=proc_frame)
+            return {"renderer": "reel-ai", "file": out.name, "settings": [s["setting"] for s in shots]}
+        except reel.NoImages as e:
+            ctx.log(f"{e}; pindah ke renderer 3D lokal", "warn")
             try:
                 import bpy  # noqa: F401
-                mode = "film" if env("RENDERER", "film") == "film" else "landscape"
+                mode = "film"
             except Exception:
                 mode = "landscape"
-    progress = lambda i, n: ctx.log(f"Adegan {i}/{n} selesai")
     if mode == "film":
         from blender import film  # noqa: real 3D (bpy + Cycles)
         film.render(shots, durations, out, progress)
@@ -138,8 +168,8 @@ PlayResY: 1920
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, OutlineColour, BackColour, Bold, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV
-Style: S,DejaVu Sans,72,&H00FFFFFF,&H00101010,&H80000000,-1,1,6,2,2,80,80,210
-Style: Hook,DejaVu Sans,96,&H0000E6FF,&H00101010,&H80000000,-1,1,8,3,8,70,70,260
+Style: S,Roboto,88,&H00FFFFFF,&H00101010,&H80000000,-1,1,8,3,2,70,70,340
+Style: Hook,Roboto,104,&H0000E6FF,&H00101010,&H80000000,-1,1,9,3,2,60,60,340
 
 [Events]
 Format: Layer, Start, End, Style, Text
@@ -151,11 +181,11 @@ def subtitles(ctx):
     lines, t = [], 0.0
     for index, (s, dur) in enumerate(zip(shots, durations)):
         words = re.sub(r"[{}\\]", "", s["narration"]).split()
-        chunks = [words[i:i + 4] for i in range(0, len(words), 4)]
+        chunks = [words[i:i + 3] for i in range(0, len(words), 3)]
         total = sum(len(" ".join(c)) for c in chunks) or 1
         for c in chunks:
             d = dur * len(" ".join(c)) / total
-            lines.append(f"Dialogue: 0,{_ts(t)},{_ts(t + d)},{'Hook' if index == 0 else 'S'},{' '.join(c)}")
+            lines.append(f"Dialogue: 0,{_ts(t)},{_ts(t + d)},{'Hook' if index == 0 else 'S'},{{\\fad(40,0)\\fscx88\\fscy88\\t(0,140,\\fscx100\\fscy100)}}{' '.join(c).upper()}")
             t += d
     (ctx.dir / "subtitles.ass").write_text(ASS_HEAD + "\n".join(lines) + "\n", encoding="utf-8")
     return {"file": "subtitles.ass", "cues": len(lines)}
@@ -256,7 +286,7 @@ def qc(ctx):
         ("Resolusi 1080x1920", v["width"] == 1080 and v["height"] == 1920, True),
         (f"Durasi 30-60 detik ({dur:.1f}s)", 30 <= dur <= 60.5, True),
         ("Ada audio", any(s["codec_type"] == "audio" for s in info["streams"]), True),
-        (f"Dubbing Indonesia ({vo['engine'] or 'tidak ada suara'})", vo["engine"] in ("gemini", "piper", "rekaman"), True),
+        (f"Dubbing Indonesia ({vo['engine'] or 'tidak ada suara'})", vo["engine"] in ("gemini", "edge", "piper", "rekaman"), True),
         ("Pembuka tanpa salam/perkenalan", not GREETING.match(hook), False),
         ("Subtitle terpasang", ctx.need("subtitles")["cues"] > 0, True),
         (f"Hook singkat ({len(hook.split())} kata)", len(hook.split()) <= 10, False),

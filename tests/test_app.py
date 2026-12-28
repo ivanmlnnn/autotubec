@@ -302,3 +302,19 @@ def test_regions_and_outfits():
     assert director.region("Gunung biasa") == "nusantara"
     for r in ("jawa", "minang", "ntt", "greek", "nusantara"):
         assert all(v in actors.OUTFITS for k, v in actors.cast(r).items() if k not in ("region", "variant"))
+
+
+def test_reel_renderer_and_no_images_fallback(tmp_path, monkeypatch):
+    import numpy as np
+    from PIL import Image
+    from app import reel
+    img = tmp_path / "a.jpg"
+    Image.fromarray((np.random.default_rng(1).random((300, 200, 3)) * 255).astype("uint8")).save(img)
+    monkeypatch.setattr(reel.aiimage, "fetch", lambda *a, **k: img)
+    shots = [{"setting": "sea", "act": "watch"}, {"setting": "volcano", "act": "flee"}]
+    out = reel.render(shots, [2.0, 2.0], tmp_path / "r.mp4", title="Tes", cache=tmp_path)
+    assert out.stat().st_size > 5000
+    monkeypatch.setattr(reel.aiimage, "fetch", lambda *a, **k: None)
+    import pytest
+    with pytest.raises(reel.NoImages):
+        reel.render(shots, [2.0, 2.0], tmp_path / "r2.mp4", title="Tes", cache=tmp_path)

@@ -41,8 +41,8 @@ jobs:
       - name: Pasang alat
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q ffmpeg fonts-dejavu-core libxi6 libxrender1 libxkbcommon0 libxxf86vm1 libsm6 libgl1 libegl1
-          pip install -q -r requirements.txt piper-tts bpy
+          sudo apt-get install -y -q ffmpeg fonts-dejavu-core fonts-roboto libxi6 libxrender1 libxkbcommon0 libxxf86vm1 libsm6 libgl1 libegl1
+          pip install -q -r requirements.txt piper-tts edge-tts bpy
           for i in 1 2 3 4 5; do
             test -f models/id_ID-news_tts-medium.onnx && break
             python -m piper.download_voices id_ID-news_tts-medium --data-dir models && break
@@ -59,11 +59,11 @@ jobs:
         env:
           DATA_DIR: data
           REQUIRE_VOICE: "1"
-          RENDERER: film
+          RENDERER: ${{ vars.RENDERER || 'reel' }}
           FILM_SCALE: "0.32"
           FILM_SAMPLES: "8"
           FILM_FPS: "12"
-          TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'piper' }}
+          TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'edge' }}
           PIPER_MODEL: models/id_ID-news_tts-medium.onnx
           LLM_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
           LLM_MODEL: ${{ vars.LLM_MODEL || 'gemini-3.8-flash' }}

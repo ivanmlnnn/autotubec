@@ -26,10 +26,40 @@ def profile(category, config):
     return (voice if chosen in ("", "auto") else chosen), (config.get("style") or style)
 
 
+EDGE_VOICES = {"male": "id-ID-ArdiNeural", "female": "id-ID-GadisNeural"}
+EDGE_STYLE = {  # category -> (rate, pitch)
+    "Misteri dan fakta unik": ("-7%", "-5Hz"), "Tragedi alam": ("-4%", "-3Hz"), "Legenda dan sejarah": ("-2%", "-2Hz"),
+    "Mitologi Indonesia": ("+0%", "-3Hz"), "Mitologi dunia": ("+0%", "-3Hz"), "Edukasi dan storytelling": ("+4%", "+0Hz"),
+}
+
+
+def edge_ready():
+    try:
+        import edge_tts  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+def edge(text, category, config, out: Path):
+    """Microsoft neural Indonesian voice via edge-tts (free, no key). Raises on network failure."""
+    import asyncio
+    import edge_tts
+    who = str(config.get("voice") or "auto").lower()
+    voice = EDGE_VOICES["female" if who in ("female", "gadis", "perempuan", "wanita") else "male"]
+    rate, pitch = EDGE_STYLE.get(category, ("+0%", "+0Hz"))
+
+    async def go():
+        await asyncio.wait_for(edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(out)), 60)
+    asyncio.run(go())
+    if not out.exists() or out.stat().st_size < 1000:
+        raise NodeError("edge-tts tidak menghasilkan audio")
+
+
 def engine_name():
-    """Which engine will be used: gemini, piper, espeak-ng (draft only) or None."""
+    """Which engine will be used: gemini, edge, piper, espeak-ng (draft only) or None."""
     want = env("TTS_PROVIDER")
-    ready = {"gemini": bool(env("GEMINI_API_KEY")),
+    ready = {"gemini": bool(env("GEMINI_API_KEY")), "edge": edge_ready(),
              "piper": bool(shutil.which(env("PIPER_BIN", "piper")) and env("PIPER_MODEL")
                            and Path(env("PIPER_MODEL")).is_file()),
              "espeak-ng": bool(shutil.which("espeak-ng"))}
