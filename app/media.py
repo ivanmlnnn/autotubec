@@ -62,29 +62,42 @@ def voiceover(ctx):
         except Exception as e:
             engine = "piper" if (shutil.which(env("PIPER_BIN", "piper")) and env("PIPER_MODEL")) else None
             ctx.log(f"Suara edge tidak bisa dipakai ({type(e).__name__}); pakai {engine or 'tanpa suara'}", "warn")
-    parts, durations = [], []
-    for s in shots:
-        if engine:
-            raw = ctx.dir / f"tts_{voice.cache_key(engine, name, style, s['narration'])}_raw.wav"
-            wav = ctx.dir / f"tts_{s['index']}.wav"
-            if not raw.exists():  # cached so a retry does not spend quota again
-                tmp = raw.with_suffix(".part.wav")
-                if engine == "edge":
-                    voice.edge(s["narration"], category, ctx.config, tmp)
-                elif engine == "gemini":
-                    voice.gemini(s["narration"], name, style, tmp)
-                elif engine == "piper":
-                    run([shutil.which(env("PIPER_BIN", "piper")), "--model", env("PIPER_MODEL"), "--output_file", tmp],
-                        input=s["narration"])
-                else:
-                    run([shutil.which("espeak-ng"), "-v", "id", "-s", "150", "-w", tmp, "--", s["narration"]])
-                tmp.replace(raw)
-            to_wav(raw, wav, speed)
-            audio = np.concatenate([read_wav(wav), np.zeros(int(SR * .2))])
-        else:
-            audio = np.zeros(int(SR * s["estimate"]))
-        parts.append(audio)
-        durations.append(len(audio) / SR)
+    def synth(engine):
+      parts, durations = [], []
+      for s in shots:
+          if engine:
+              raw = ctx.dir / f"tts_{voice.cache_key(engine, name, style, s['narration'])}_raw.wav"
+              wav = ctx.dir / f"tts_{s['index']}.wav"
+              if not raw.exists():  # cached so a retry does not spend quota again
+                  tmp = raw.with_suffix(".part.wav")
+                  if engine == "edge":
+                      voice.edge(s["narration"], category, ctx.config, tmp)
+                  elif engine == "gemini":
+                      voice.gemini(s["narration"], name, style, tmp)
+                  elif engine == "piper":
+                      run([shutil.which(env("PIPER_BIN", "piper")), "--model", env("PIPER_MODEL"), "--output_file", tmp],
+                          input=s["narration"])
+                  else:
+                      run([shutil.which("espeak-ng"), "-v", "id", "-s", "150", "-w", tmp, "--", s["narration"]])
+                  tmp.replace(raw)
+              to_wav(raw, wav, speed)
+              audio = np.concatenate([read_wav(wav), np.zeros(int(SR * .2))])
+          else:
+              audio = np.zeros(int(SR * s["estimate"]))
+          parts.append(audio)
+          durations.append(len(audio) / SR)
+      return parts, durations
+
+    try:
+        parts, durations = synth(engine)
+    except Exception as e:
+        if engine != "edge":
+            raise
+        for f in ctx.dir.glob("tts_*_raw.part.wav"):
+            f.unlink()
+        engine = "piper" if (shutil.which(env("PIPER_BIN", "piper")) and env("PIPER_MODEL")) else None
+        ctx.log(f"Suara edge gagal di tengah jalan ({type(e).__name__}); seluruh narasi diulang dengan {engine or 'tanpa suara'}", "warn")
+        parts, durations = synth(engine)
     write_wav(ctx.dir / "narration.wav", np.concatenate(parts))
     return {"engine": engine, "voice": name if engine == "gemini" else None, "narrated": bool(engine),
             "durations": durations, "seconds": round(sum(durations), 2)}
@@ -192,22 +205,51 @@ def subtitles(ctx):
 
 
 def sfx(ctx):
+    """Sound design locked to the picture cuts: hook hit, swept whooshes on slides/zooms, sub-boom on flashes."""
+    import math
+    from . import reel
     durations = ctx.need("voiceover")["durations"]
-    track = np.zeros(int(SR * sum(durations)) + 1)
-    rng, t = np.random.default_rng(ctx.run_id), 0.0
-    for i, d in enumerate(durations):
-        n = int(SR * .35)
+    track = np.zeros(int(SR * sum(durations)) + SR)
+    rng = np.random.default_rng(ctx.run_id)
+
+    def put(at, fx):
+        i = max(0, int(SR * at))
+        j = min(len(track), i + len(fx))
+        track[i:j] += fx[:j - i]
+
+    def whoosh(n, vol, up=True):
         x = np.linspace(0, 1, n)
-        if i == 0:  # hook impact
-            fx = np.sin(2 * np.pi * (90 - 50 * x) * x * .35) * np.exp(-5 * x) * .55
-        else:  # whoosh
-            fx = np.convolve(rng.uniform(-1, 1, n), np.ones(12) / 12, "same") * np.sin(np.pi * x) ** 2 * .22
-        start = int(SR * t)
-        end = min(len(track), start + n)
-        track[start:end] += fx[:end - start]
-        t += d
+        noise = rng.uniform(-1, 1, n)
+        out = np.zeros(n)
+        k = 4
+        for b in range(k):  # crude swept band: moving average length shrinks (brighter) over time
+            w = int(40 - 30 * (x[n // 2] if up else 1 - x[n // 2]) - 4 * b) or 2
+            out += np.convolve(noise, np.ones(max(2, w)) / max(2, w), "same") / k
+        return out * np.sin(np.pi * x) ** 2 * vol
+
+    def boom(n, vol):
+        x = np.linspace(0, 1, n)
+        return np.sin(2 * np.pi * (70 - 45 * x) * x * .5) * np.exp(-6 * x) * vol
+
+    t = 0.0
+    boundaries = []
+    for dur in durations:
+        parts = max(1, math.ceil(dur / reel.CLIP_MAX - .05))
+        for j in range(parts):
+            boundaries.append(t + dur * j / parts)
+        t += dur
+    put(0.0, boom(int(SR * .8), .6))  # hook hit
+    for c, at in enumerate(boundaries[1:]):
+        kind = ["dissolve", "zoom", "slide", "dissolve", "flash"][c % 5]
+        if kind == "dissolve":
+            put(at - .3, whoosh(int(SR * .5), .08))
+        elif kind == "flash":
+            put(at - .12, boom(int(SR * .6), .4))
+            put(at - .25, whoosh(int(SR * .4), .15))
+        else:
+            put(at - .25, whoosh(int(SR * .45), .2))
     write_wav(ctx.dir / "sfx.wav", track)
-    return {"file": "sfx.wav", "source": "disintesis lokal"}
+    return {"file": "sfx.wav", "source": "disintesis lokal, dikunci ke potongan gambar", "cuts": len(boundaries)}
 
 
 def music(ctx):

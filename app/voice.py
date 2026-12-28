@@ -1,5 +1,5 @@
 """Voice Director: choose a narrator per category and synthesize Indonesian speech."""
-import base64, hashlib, shutil
+import base64, hashlib, shutil, time
 from pathlib import Path
 import requests
 from .config import env
@@ -51,9 +51,17 @@ def edge(text, category, config, out: Path):
 
     async def go():
         await asyncio.wait_for(edge_tts.Communicate(text, voice, rate=rate, pitch=pitch).save(str(out)), 60)
-    asyncio.run(go())
-    if not out.exists() or out.stat().st_size < 1000:
-        raise NodeError("edge-tts tidak menghasilkan audio")
+    last = None
+    for attempt in range(4):
+        try:
+            asyncio.run(go())
+            if out.exists() and out.stat().st_size >= 1000:
+                return
+            last = NodeError("edge-tts tidak menghasilkan audio")
+        except Exception as e:
+            last = e
+        time.sleep(2 + 3 * attempt)
+    raise last
 
 
 def engine_name():
