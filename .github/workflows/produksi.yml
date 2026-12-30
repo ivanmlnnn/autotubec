@@ -54,12 +54,14 @@ jobs:
           path: data/history.json
           key: history-${{ github.run_id }}
           restore-keys: history-
+      - name: Validasi sintaks Python
+        run: python -m compileall -q app blender
       - name: Buat video
         run: python -m app.production
         env:
           DATA_DIR: data
           REQUIRE_VOICE: "1"
-          RENDERER: ${{ vars.RENDERER || 'film' }}
+          RENDERER: film
           FILM_SCALE: "0.32"
           FILM_SAMPLES: "8"
           FILM_FPS: "12"
