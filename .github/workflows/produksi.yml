@@ -59,7 +59,7 @@ jobs:
         env:
           DATA_DIR: data
           REQUIRE_VOICE: "1"
-          RENDERER: ${{ vars.RENDERER || 'reel' }}
+          RENDERER: ${{ vars.RENDERER || 'film' }}
           FILM_SCALE: "0.32"
           FILM_SAMPLES: "8"
           FILM_FPS: "12"
