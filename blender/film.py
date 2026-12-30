@@ -99,19 +99,28 @@ def make_world(setting):
     f = bpy.context.active_object
     f.data.energy, f.data.size, f.data.color = 260 if setting != "night" else 700, 6, tuple(.5 + .5 * c for c in hor)
     f.rotation_euler = (math.radians(60), 0, math.radians(-40))
-    # fog through mist-ish volume
-    if False:
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 40, 6))
-        v = bpy.context.active_object
-        v.scale = (160, 200, 40)
-        m = bpy.data.materials.new("vol"); m.use_nodes = True
-        nt2 = m.node_tree; nt2.nodes.clear()
-        vs, o2 = nt2.nodes.new("ShaderNodeVolumeScatter"), nt2.nodes.new("ShaderNodeOutputMaterial")
-        vs.inputs["Density"].default_value = fog * .6
-        vs.inputs["Color"].default_value = (*tuple(.4 + .6 * c for c in hor), 1)
-        nt2.links.new(vs.outputs[0], o2.inputs["Volume"])
-        v.data.materials.append(m)
-        v.visible_shadow = False
+    # Local volumetric atmosphere; a broad soft spotlight makes the light shafts readable.
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 48, 12))
+    v = bpy.context.active_object
+    v.name = "AtmosphereVolume"
+    v.scale = (180, 190, 70)
+    m = bpy.data.materials.new("AtmosphereVolumeMaterial"); m.use_nodes = True
+    nt2 = m.node_tree; nt2.nodes.clear()
+    vs, o2 = nt2.nodes.new("ShaderNodeVolumeScatter"), nt2.nodes.new("ShaderNodeOutputMaterial")
+    vs.inputs["Density"].default_value = min(max(fog * .18, .0007), .0035)
+    vs.inputs["Color"].default_value = (*tuple(.55 + .45 * c for c in hor), 1)
+    nt2.links.new(vs.outputs["Volume"], o2.inputs["Volume"])
+    v.data.materials.append(m)
+    v.visible_shadow = False
+    bpy.ops.object.light_add(type="SPOT", location=(-18, 4, 27))
+    beam = bpy.context.active_object
+    beam.name = "VolumetricKeyBeam"
+    beam.data.energy = 1800 if setting != "night" else 950
+    beam.data.color = tuple(.65 + .35 * c for c in suncol)
+    beam.data.spot_size = math.radians(72)
+    beam.data.spot_blend = .72
+    beam.data.shadow_soft_size = 2.5
+    beam.rotation_euler = (Vector((0, 52, 1)) - beam.location).to_track_quat("-Z", "Y").to_euler()
 
 
 def heightmesh(name, fx, fcol, size=200., n=150, center=(0, 40), mat_=None):
@@ -158,10 +167,15 @@ def water(level, color, rough=.08, size=400, k=0):
     bpy.ops.object.mode_set(mode="OBJECT")
     m = bpy.data.materials.new("water"); m.use_nodes = True
     nt = m.node_tree; b = nt.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (*color, 1); b.inputs["Roughness"].default_value = rough
-    b.inputs["Metallic"].default_value = .25
-    noi = nt.nodes.new("ShaderNodeTexNoise"); noi.inputs["Scale"].default_value = 1.8; noi.inputs["Detail"].default_value = 8
-    bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = .35
+    b.inputs["Base Color"].default_value = (*color, 1)
+    # Cycles path tracing supplies true ray-traced planar surface reflections.
+    b.inputs["Roughness"].default_value = min(rough, .035)
+    b.inputs["Metallic"].default_value = .48
+    for socket, value in (("Coat Weight", .38), ("Clearcoat", .38), ("Coat Roughness", .08), ("Clearcoat Roughness", .08)):
+        if socket in b.inputs:
+            b.inputs[socket].default_value = value
+    noi = nt.nodes.new("ShaderNodeTexNoise"); noi.inputs["Scale"].default_value = 2.2; noi.inputs["Detail"].default_value = 8
+    bump = nt.nodes.new("ShaderNodeBump"); bump.inputs["Strength"].default_value = .16; bump.inputs["Distance"].default_value = .035
     nt.links.new(noi.outputs["Fac"], bump.inputs["Height"]); nt.links.new(bump.outputs[0], b.inputs["Normal"])
     o.data.materials.append(m)
     return o
@@ -184,23 +198,49 @@ def smoke_plume(pos, scale=1.0):
 
 
 def trees(n, area, hmap, seed=1, kind="pine"):
+    """Scatter linked-mesh tree instances: one procedural prototype, many cheap placements."""
     rng = np.random.default_rng(seed)
-    mt, mc = mat("trunk", lin((90, 60, 38)), .9), mat("leaf", lin((38, 100, 44)), .8)
+    mt = mat("trunk", lin((90, 60, 38)), .9)
+    mc = mat("leaf", lin((38, 100, 44)), .8)
+    bpy.ops.mesh.primitive_cylinder_add(radius=.12, depth=1.6, location=(0, 0, .8), vertices=10)
+    prototype = bpy.context.active_object
+    prototype.name = "TreePrototype"
+    prototype.data.materials.append(mt)
+    parts = [prototype]
+    if kind == "pine":
+        for j in range(3):
+            bpy.ops.mesh.primitive_cone_add(radius1=1.0 * (1 - j * .25), depth=1.5,
+                                           location=(0, 0, 1.6 + j * .9), vertices=10)
+            leaf = bpy.context.active_object
+            bpy.ops.object.shade_smooth()
+            leaf.data.materials.append(mc)
+            parts.append(leaf)
+    else:
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1.1, location=(0, 0, 2.2), segments=16, ring_count=10)
+        leaf = bpy.context.active_object
+        bpy.ops.object.shade_smooth()
+        leaf.data.materials.append(mc)
+        parts.append(leaf)
+    bpy.ops.object.select_all(action="DESELECT")
+    for ob in parts:
+        ob.select_set(True)
+    bpy.context.view_layer.objects.active = prototype
+    bpy.ops.object.join()
+    prototype.hide_render = True
+    prototype.hide_set(True)
     for i in range(n):
         x, y = rng.uniform(area[0], area[1]), rng.uniform(area[2], area[3])
         z = float(hmap(np.array([[x]]), np.array([[y]]))[0, 0])
-        s = rng.uniform(.8, 1.7)
-        bpy.ops.mesh.primitive_cylinder_add(radius=.12 * s, depth=1.6 * s, location=(x, y, z + .8 * s), vertices=8)
-        bpy.context.active_object.data.materials.append(mt)
-        if kind == "pine":
-            for j in range(3):
-                bpy.ops.mesh.primitive_cone_add(radius1=1.0 * s * (1 - j * .25), depth=1.5 * s, location=(x, y, z + (1.6 + j * .9) * s), vertices=10)
-                bpy.ops.object.shade_smooth()
-                bpy.context.active_object.data.materials.append(mc)
-        else:
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=1.1 * s, location=(x, y, z + 2.2 * s), segments=12, ring_count=8)
-            bpy.ops.object.shade_smooth()
-            bpy.context.active_object.data.materials.append(mc)
+        scale = float(rng.uniform(.8, 1.7))
+        inst = prototype.copy()
+        inst.data = prototype.data
+        inst.name = f"TreeInstance_{i:03d}"
+        bpy.context.collection.objects.link(inst)
+        inst.hide_render = False
+        inst.hide_set(False)
+        inst.location = (x, y, z + .8 * scale)
+        inst.scale = (scale, scale, scale)
+        inst.rotation_euler[2] = float(rng.uniform(-math.pi, math.pi))
 
 
 def house(x, y, z, s=1.0, rot=0, wall=(180, 150, 110), roof=(150, 70, 50)):
@@ -545,23 +585,61 @@ def setup_scene(w, h):
     sc.cycles.samples = SAMPLES
     sc.cycles.use_denoising = True
     sc.cycles.use_adaptive_sampling = True
-    sc.cycles.max_bounces = 3
+    sc.cycles.max_bounces = 5
     sc.cycles.diffuse_bounces = 2
-    sc.cycles.glossy_bounces = 2
-    sc.cycles.transmission_bounces = 2
+    sc.cycles.glossy_bounces = 3
+    sc.cycles.transmission_bounces = 3
     sc.render.resolution_x, sc.render.resolution_y = w, h
     sc.render.resolution_percentage = 100
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.compression = 1
-    sc.view_settings.view_transform = "Standard"
-    sc.view_settings.exposure = -.2
+    # Filmic highlight roll-off with a modern AgX cinematic grade.
     try:
-        sc.view_settings.look = "None"
+        sc.view_settings.view_transform = "AgX"
+        sc.view_settings.look = "AgX - Medium High Contrast"
     except Exception:
-        pass
+        sc.view_settings.view_transform = "Filmic"
+    sc.view_settings.exposure = -.25
+    sc.view_settings.gamma = 1.0
     sc.render.use_persistent_data = False
+    # Emissive surfaces (lava, moon, embers) bloom through a compositor fog-glow pass.
+    sc.use_nodes = True
+    nt = sc.node_tree
+    nt.nodes.clear()
+    layers = nt.nodes.new("CompositorNodeRLayers")
+    glow = nt.nodes.new("CompositorNodeGlare")
+    glow.glare_type = "FOG_GLOW"
+    if hasattr(glow, "quality"):
+        glow.quality = "MEDIUM"
+    if "Threshold" in glow.inputs:
+        glow.inputs["Threshold"].default_value = 1.1
+    composite = nt.nodes.new("CompositorNodeComposite")
+    nt.links.new(layers.outputs["Image"], glow.inputs["Image"])
+    nt.links.new(glow.outputs["Image"], composite.inputs["Image"])
     cam = bpy.data.objects.get("Cam")
     return sc
+
+
+def apply_pbr_textures():
+    """Add subtle procedural micro-surface detail without replacing authored palette colors."""
+    for material in bpy.data.materials:
+        if not material.use_nodes or material.name == "water":
+            continue
+        nt = material.node_tree
+        bsdf = next((node for node in nt.nodes if node.type == "BSDF_PRINCIPLED"), None)
+        if not bsdf or bsdf.inputs["Normal"].is_linked:
+            continue
+        texcoord = nt.nodes.new("ShaderNodeTexCoord")
+        noise = nt.nodes.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = 24.0
+        noise.inputs["Detail"].default_value = 3.0
+        noise.inputs["Roughness"].default_value = .72
+        bump = nt.nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value = .12
+        bump.inputs["Distance"].default_value = .018
+        nt.links.new(texcoord.outputs["Generated"], noise.inputs["Vector"])
+        nt.links.new(noise.outputs["Fac"], bump.inputs["Height"])
+        nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
 
 def render(shots, durations, out_path, progress=None):
@@ -589,6 +667,7 @@ def render(shots, durations, out_path, progress=None):
         names = [c["a"], c["b"], "villager2"]
         rigs = [person(f"P{i}", n) for i, n in enumerate(names)]
         S = {"rigs": rigs, "variant": si, "setting": setting}
+        apply_pbr_textures()
         extra = None
         if setting in ("tsunami",) or shot.get("act") == "swept":
             bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 60, 8))
