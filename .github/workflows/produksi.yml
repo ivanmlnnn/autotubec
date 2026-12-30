@@ -55,11 +55,11 @@ jobs:
           key: history-${{ github.run_id }}
           restore-keys: history-
       - name: Buat video
-        run: python -m app.auto
+        run: python -m app.production
         env:
           DATA_DIR: data
           REQUIRE_VOICE: "1"
-          RENDERER: ${{ vars.RENDERER || 'reel' }}
+          RENDERER: ${{ vars.RENDERER || 'film' }}
           FILM_SCALE: "0.32"
           FILM_SAMPLES: "8"
           FILM_FPS: "12"
