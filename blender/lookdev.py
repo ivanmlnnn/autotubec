@@ -48,11 +48,11 @@ def _instanced_scatter(setting):
     collection = bpy.data.collections.new("IVTECH Procedural Scatter")
     bpy.context.scene.collection.children.link(collection)
     source = bpy.data.collections.new("IVTECH Scatter Sources")
-    bpy.context.scene.collection.children.link(source)
 
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.32, location=(0, 0, -1000))
     rock = bpy.context.object
     rock.name = "Scatter Source Rock"
+    rock.location = (0, 0, 0)
     for c in list(rock.users_collection):
         c.objects.unlink(rock)
     source.objects.link(rock)
