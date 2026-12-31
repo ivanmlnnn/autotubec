@@ -72,3 +72,24 @@ Ajukan audit sebelum mengandalkan publikasi terjadwal.
 
 Belum ada: Neon/PostgreSQL (saat ini SQLite), CTR thumbnail, lip sync, banyak karakter dalam satu adegan,
 pembersihan otomatis file lama di `data/runs/`.
+
+
+## Offline Hidden Gem Story Engine
+
+Workflow produksi dapat membuat cerita tanpa LLM/API generatif. Jika `GEMINI_API_KEY` tidak tersedia dan kolom Judul, Cerita, serta Hook dibiarkan kosong, AutoTube memilih topik yang belum dipakai dari `content/hidden_gems.json`.
+
+- `app/offline_story.py` memilih topik, variasi hook, fakta editorial, dan penutup menggunakan template lokal.
+- `content/hidden_gems.json` menyimpan fakta, kategori, jenis cerita, dan tautan sumber untuk setiap topik.
+- `app/content.py` memakai daftar sumber lokal pada mode ini dan tidak menghubungi layanan riset eksternal.
+- Tidak ada model bahasa tersembunyi: mesin ini menyusun naskah dari fakta yang sudah ditulis dan ditinjau, bukan menghasilkan pengetahuan baru seperti ChatGPT.
+- Cerita berulang dihindari memakai `data/history.json`. Jika semua topik habis, sistem memberi peringatan bahwa topik akan diulang.
+- Tautan sumber disertakan pada metadata/deskripsi; editor tetap wajib memeriksa klaim dan sumber sebelum menyetujui video.
+
+Untuk menjalankan mode ini, kosongkan input Judul, Cerita, dan Hook di GitHub Actions. Kategori boleh dipilih.
+
+
+## Profil narator AutoTube
+
+Default workflow GitHub Actions memakai Piper lokal dengan model suara Indonesia `id_ID-news_tts-medium`, sehingga pembuatan dubbing tidak bergantung pada layanan TTS eksternal. Profil yang dituju: narator pria dewasa, artikulasi jelas, hangat, natural, dan tempo sedikit tenang. Jika memilih Edge TTS secara manual, profil pria memakai `id-ID-ArdiNeural`.
+
+Suara ini adalah karakter narator orisinal dengan kualitas umum yang mirip narasi asisten yang jernih dan komunikatif; bukan salinan atau kloning identitas suara ChatGPT. Model Piper perlu dicek lisensinya sebelum monetisasi. Ketersediaan model tidak membuktikan hasil suara sudah cocok: dengarkan hasil render pertama dan sesuaikan model/tempo bila perlu.

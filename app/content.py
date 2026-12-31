@@ -79,6 +79,10 @@ def wiki(query, limit=2):
 
 def factcheck(ctx):
     res = ctx.need("research")
+    # Offline Hidden Gem runs use only the local editorial source list; no network/API calls.
+    curated = ctx.input.get("offline_sources")
+    if curated:
+        return {"sources": curated[:8], "verified_sources": False, "source_mode": "curated-local"}
     topic = str(ctx.input.get("topic") or ctx.input.get("title") or "").strip()
     queries = [topic] if topic else [res["category"]] + [c["topic"] for c in res["candidates"][:4]]
     sources, errors = [], []

@@ -5,9 +5,9 @@ on:
     - cron: "0 10 * * *"   # 17:00 WIB
   workflow_dispatch:
     inputs:
-      title: { description: "Judul video", required: false }
-      script: { description: "Cerita (80-110 kata). Kosong = pakai naskah stok", required: false }
-      hook: { description: "Kalimat pembuka 3 detik (opsional)", required: false }
+      title: { description: "Judul khusus (tanpa LLM, kosongkan untuk Hidden Gem otomatis)", required: false }
+      script: { description: "Cerita manual (80-110 kata). Kosong = Hidden Gem offline otomatis", required: false }
+      hook: { description: "Hook khusus (butuh cerita manual atau GEMINI_API_KEY)", required: false }
       category:
         description: "Kategori"
         type: choice
@@ -63,7 +63,7 @@ jobs:
           FILM_SCALE: "0.32"
           FILM_SAMPLES: "8"
           FILM_FPS: "12"
-          TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'edge' }}
+          TTS_PROVIDER: ${{ vars.TTS_PROVIDER || 'piper' }}
           PIPER_MODEL: models/id_ID-news_tts-medium.onnx
           LLM_BASE_URL: https://generativelanguage.googleapis.com/v1beta/openai
           LLM_MODEL: ${{ vars.LLM_MODEL || 'gemini-3.8-flash' }}

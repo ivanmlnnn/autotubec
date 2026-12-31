@@ -2,7 +2,7 @@
 import json, os, random, shutil, sys, time
 from pathlib import Path
 import requests
-from . import db, engine, content
+from . import db, engine, content, offline_story
 from .config import env, data_dir, redact
 from .registry import REGISTRY
 from .server import seed
@@ -18,7 +18,7 @@ def produce(run_input, timeout=8400):
         if not engine.step(REGISTRY, "auto"):
             if db.one("SELECT status FROM runs WHERE id=?", rid)["status"] not in ("queued", "running"):
                 break
-            time.sleep(2)  # waiting for a retry delay
+            time.sleep(2)
     status = db.one("SELECT status FROM runs WHERE id=?", rid)["status"]
     if status != "waiting_approval":
         errors = db.q("SELECT node_id,error FROM node_runs WHERE run_id=? AND error IS NOT NULL", rid)
@@ -47,7 +47,6 @@ def telegram(video, text):
                           files={"video": f}, timeout=300).raise_for_status()
         requests.post(base + "sendMessage", data={"chat_id": chat, "text": text[:4000]}, timeout=60).raise_for_status()
     except requests.RequestException as e:
-        # the exception text contains the bot token in the URL: never print it
         raise RuntimeError(f"Kirim Telegram gagal ({getattr(e.response, 'status_code', 'jaringan')})") from None
     return True
 
@@ -60,7 +59,7 @@ def next_from_bank(used):
     fresh = [i for i in items if i["title"] not in used]
     if fresh:
         item, repeat = fresh[0], False
-    else:  # never stop the schedule: replay the script used longest ago
+    else:
         item, repeat = min(items, key=lambda i: max(n for n, t in enumerate(used) if t == i["title"])), True
         print("::warning title=Naskah diulang::Stok naskah habis, memutar ulang " + item["title"])
     return {"title": item["title"], "category": item["category"], "scenes": item["scenes"],
@@ -71,21 +70,35 @@ def main():
     history = data_dir() / "history.json"
     titles = json.loads(history.read_text()) if history.exists() else []
     seed()
-    for t in titles[-30:]:  # lets the idea node avoid repeating topics between runs
+    for t in titles[-30:]:
         db.x("INSERT INTO uploads(run_id,title,created) VALUES((SELECT COALESCE(MIN(run_id),0)-1 FROM uploads),?,0)", t)
     run_input = {k: env("INPUT_" + k.upper()) for k in ("title", "topic", "script", "hook", "category", "setting", "style")}
     run_input = {k: v for k, v in run_input.items() if v}
     if not (run_input.get("topic") or run_input.get("script") or env("LLM_API_KEY")):
-        stock = [i for i in json.loads(BANK.read_text(encoding="utf-8")) if i["title"] == run_input.get("title")]
-        if stock:
-            run_input = {**{k: v for k, v in run_input.items() if k in ("setting", "style")},
-                         "title": stock[0]["title"], "category": stock[0]["category"], "scenes": stock[0]["scenes"],
-                         "script": " ".join(x[0] for x in stock[0]["scenes"])}
-        elif run_input.get("title") or run_input.get("hook"):
-            raise RuntimeError("Isi juga kolom 'Cerita' (80-110 kata): tanpa API key naskah tidak bisa ditulis otomatis")
+        if run_input.get("title") or run_input.get("hook"):
+            stock = [i for i in json.loads(BANK.read_text(encoding="utf-8")) if i["title"] == run_input.get("title")]
+            if stock:
+                run_input = {**{k: v for k, v in run_input.items() if k in ("setting", "style")},
+                             "title": stock[0]["title"], "category": stock[0]["category"], "scenes": stock[0]["scenes"],
+                             "script": " ".join(x[0] for x in stock[0]["scenes"])}
+            else:
+                raise RuntimeError("Tanpa GEMINI_API_KEY, kosongkan Judul dan Hook agar AutoTube memilih Hidden Gem otomatis, atau isi Cerita sendiri.")
         else:
-            run_input = {**{k: v for k, v in run_input.items() if k in ("setting", "style")},
-                         **next_from_bank(titles)}  # no API key needed
+            category = run_input.get("category")
+            story = offline_story.next_story(titles, category=category, seed=len(titles))
+            run_input = {
+                **{k: v for k, v in run_input.items() if k in ("setting", "style")},
+                "title": story["title"], "category": story["category"],
+                "script": story["script"], "description": story["description"],
+                "offline_story_id": story["id"], "offline_word_count": story["word_count"],
+                "offline_sources": [
+                    {"title": story["title"], "url": url, "extract": "Curated editorial reference; review before publication."}
+                    for url in story["sources"]
+                ],
+            }
+            if story["repeat"]:
+                print("::warning title=Hidden Gem diulang::Bank Hidden Gem habis, cerita dipilih ulang.")
+            print(f"::notice title=Offline Story Builder::{story['title']} | {story['word_count']} kata | {story['kind']} | tanpa LLM API")
     for k in ("category", "setting", "style"):
         if run_input.get(k) == "otomatis":
             del run_input[k]
@@ -94,7 +107,6 @@ def main():
     vo = out["voiceover"]
     if env("REQUIRE_VOICE") and not vo["narrated"]:
         raise RuntimeError("Video tanpa suara: dubbing tidak aktif, hasil tidak dikirim")
-    # GitHub annotation: visible on the run page and through the API
     print(f"::notice title=Hasil::{out['script']['title']} | dubbing={vo['engine']} | durasi={vo['seconds']}s | render={out.get('animate', {}).get('renderer')} | "
           f"QC={'lolos' if out['qc']['passed'] else 'gagal'}")
     dest = Path(env("OUT_DIR", "out"))
@@ -103,8 +115,8 @@ def main():
     shutil.copy(folder / "final.mp4", dest / "video.mp4")
     shutil.copy(folder / "thumbnail.jpg", dest / "thumbnail.jpg")
     text = describe(out)
-    if run_input.get("repeat"):
-        text = "PERHATIAN: NASKAH INI DIPUTAR ULANG (stok habis). Jangan unggah dua kali; tambah naskah baru.\n\n" + text
+    if run_input.get("offline_story_id"):
+        text = "MODE: OFFLINE HIDDEN GEM (tanpa LLM/API generatif)\n" + text
     (dest / "metadata.txt").write_text(text, encoding="utf-8")
     history.write_text(json.dumps((titles + [out["script"]["title"]])[-100:], ensure_ascii=False))
     sent = telegram(dest / "video.mp4", text)
