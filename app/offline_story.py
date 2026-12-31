@@ -36,10 +36,14 @@ def next_story(used_titles, category=None, seed=None):
     rng = random.Random(seed)
     item = rng.choice(pool)
     hook = rng.choice(item["hooks"])
+    # Preserve editorial order; cap the narration to Shorts-friendly length.
     facts = list(item["facts"])
-    rng.shuffle(facts)
-    # Keep all editorial facts, but stable order per run and no unsupported filler.
-    narration = [hook] + facts + [item["closing"]]
+    narration = [hook]
+    for fact in facts:
+        candidate = " ".join(narration + [fact, item["closing"]])
+        if len(candidate.split()) <= 110 or len(narration) < 4:
+            narration.append(fact)
+    narration.append(item["closing"])
     script = " ".join(narration)
     words = len(script.split())
     return {
