@@ -86,3 +86,10 @@ Workflow produksi dapat membuat cerita tanpa LLM/API generatif. Jika `GEMINI_API
 - Tautan sumber disertakan pada metadata/deskripsi; editor tetap wajib memeriksa klaim dan sumber sebelum menyetujui video.
 
 Untuk menjalankan mode ini, kosongkan input Judul, Cerita, dan Hook di GitHub Actions. Kategori boleh dipilih.
+
+
+## Profil narator AutoTube
+
+Default workflow GitHub Actions memakai Piper lokal dengan model suara Indonesia `id_ID-news_tts-medium`, sehingga pembuatan dubbing tidak bergantung pada layanan TTS eksternal. Profil yang dituju: narator pria dewasa, artikulasi jelas, hangat, natural, dan tempo sedikit tenang. Jika memilih Edge TTS secara manual, profil pria memakai `id-ID-ArdiNeural`.
+
+Suara ini adalah karakter narator orisinal dengan kualitas umum yang mirip narasi asisten yang jernih dan komunikatif; bukan salinan atau kloning identitas suara ChatGPT. Model Piper perlu dicek lisensinya sebelum monetisasi. Ketersediaan model tidak membuktikan hasil suara sudah cocok: dengarkan hasil render pertama dan sesuaikan model/tempo bila perlu.
