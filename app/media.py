@@ -52,7 +52,7 @@ def voiceover(ctx):
         return {"engine": "rekaman", "narrated": True, "durations": durations, "seconds": round(total, 2)}
     engine = voice.engine_name()
     name, style = voice.profile(ctx.need("script")["category"], ctx.config)
-    speed = max(.8, min(1.2, float(ctx.config.get("speed") or 1)))
+    # Piper gets a slightly calmer default delivery; an explicit workflow speed still overrides it.\n    default_speed = 0.96 if engine == "piper" else 1.0\n    speed = max(.8, min(1.2, float(ctx.config.get("speed") or default_speed)))
     if not engine:
         ctx.log("Tidak ada TTS. Video dibuat TANPA suara: isi GEMINI_API_KEY atau unggah rekaman.", "warn")
     category = ctx.need("script")["category"]
@@ -99,7 +99,7 @@ def voiceover(ctx):
         ctx.log(f"Suara edge gagal di tengah jalan ({type(e).__name__}); seluruh narasi diulang dengan {engine or 'tanpa suara'}", "warn")
         parts, durations = synth(engine)
     write_wav(ctx.dir / "narration.wav", np.concatenate(parts))
-    return {"engine": engine, "voice": name if engine == "gemini" else None, "narrated": bool(engine),
+    voice_label = name if engine == "gemini" else ("id_ID-news_tts-medium (pria)" if engine == "piper" else ("id-ID-ArdiNeural (pria)" if engine == "edge" else None))\n    return {"engine": engine, "voice": voice_label, "narrated": bool(engine),
             "durations": durations, "seconds": round(sum(durations), 2)}
 
 
