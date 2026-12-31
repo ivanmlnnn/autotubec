@@ -5,9 +5,9 @@ on:
     - cron: "0 10 * * *"   # 17:00 WIB
   workflow_dispatch:
     inputs:
-      title: { description: "Judul video", required: false }
-      script: { description: "Cerita (80-110 kata). Kosong = pakai naskah stok", required: false }
-      hook: { description: "Kalimat pembuka 3 detik (opsional)", required: false }
+      title: { description: "Judul khusus (tanpa LLM, kosongkan untuk Hidden Gem otomatis)", required: false }
+      script: { description: "Cerita manual (80-110 kata). Kosong = Hidden Gem offline otomatis", required: false }
+      hook: { description: "Hook khusus (butuh cerita manual atau GEMINI_API_KEY)", required: false }
       category:
         description: "Kategori"
         type: choice
