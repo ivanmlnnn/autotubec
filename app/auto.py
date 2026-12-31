@@ -91,6 +91,10 @@ def main():
                 "title": story["title"], "category": story["category"],
                 "script": story["script"], "description": story["description"],
                 "offline_story_id": story["id"], "offline_word_count": story["word_count"],
+                "offline_sources": [
+                    {"title": story["title"], "url": url, "extract": "Curated editorial reference; review before publication."}
+                    for url in story["sources"]
+                ],
             }
             if story["repeat"]:
                 print("::warning title=Hidden Gem diulang::Bank Hidden Gem habis, cerita dipilih ulang.")
