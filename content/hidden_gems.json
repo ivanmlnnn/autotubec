@@ -1,0 +1,145 @@
+[
+  {
+    "id": "tambora-year-without-summer",
+    "title": "Letusan Indonesia yang Mengubah Cuaca Dunia",
+    "category": "Tragedi alam",
+    "kind": "fakta sejarah",
+    "hooks": [
+      "Satu gunung Indonesia pernah mengubah cuaca dunia.",
+      "Letusan ini terasa jauh dari Indonesia.",
+      "Tahukah kamu kenapa 1816 disebut tahun tanpa musim panas?"
+    ],
+    "facts": [
+      "Gunung Tambora berada di Pulau Sumbawa, Nusa Tenggara Barat.",
+      "Letusan besarnya terjadi pada April 1815 dan termasuk salah satu letusan paling kuat dalam catatan sejarah.",
+      "Material vulkanik dan aerosol sulfat menyebar ke atmosfer dan mengurangi sebagian energi Matahari yang mencapai permukaan.",
+      "Pada 1816, sejumlah wilayah di belahan bumi utara mengalami cuaca tidak biasa dan gangguan panen.",
+      "Peristiwa itu kemudian dikenal luas sebagai Year Without a Summer atau Tahun Tanpa Musim Panas.",
+      "Dampaknya tidak sama di setiap tempat; cuaca lokal juga dipengaruhi faktor lain."
+    ],
+    "closing": "Dari satu pulau di Indonesia, dampak letusan bisa terasa lintas benua.",
+    "sources": [
+      "https://volcano.si.edu/volcano.cfm?vn=264040",
+      "https://www.britannica.com/event/Year-Without-a-Summer"
+    ]
+  },
+  {
+    "id": "borobudur-hidden-monument",
+    "title": "Candi Raksasa yang Sempat Tertutup Alam",
+    "category": "Legenda dan sejarah",
+    "kind": "fakta sejarah",
+    "hooks": [
+      "Candi raksasa ini pernah lama tersembunyi.",
+      "Bangunan batu ini menyimpan ribuan kisah.",
+      "Borobudur bukan dibangun dalam satu malam."
+    ],
+    "facts": [
+      "Borobudur berdiri di Jawa Tengah dan merupakan monumen Buddha berbentuk stupa bertingkat.",
+      "UNESCO memperkirakan pembangunannya berlangsung pada abad kedelapan hingga kesembilan.",
+      "Dinding dan terasnya dihiasi relief yang menggambarkan ajaran Buddha serta kehidupan masyarakat pada masanya.",
+      "Monumen ini sempat ditinggalkan dan sebagian tertutup vegetasi serta endapan.",
+      "Pada awal abad kesembilan belas, proses pembersihan dan pendokumentasian kembali dilakukan di bawah pemerintahan kolonial Inggris.",
+      "Kini Borobudur tercatat sebagai Situs Warisan Dunia UNESCO."
+    ],
+    "closing": "Batu-batunya bukan sekadar bangunan, tetapi arsip visual dari masa lampau.",
+    "sources": [
+      "https://whc.unesco.org/en/list/592/"
+    ]
+  },
+  {
+    "id": "komodo-living-dragon",
+    "title": "Naga Nyata yang Hanya Hidup di Indonesia",
+    "category": "Edukasi dan storytelling",
+    "kind": "fakta alam",
+    "hooks": [
+      "Indonesia punya naga yang benar-benar hidup.",
+      "Kadal raksasa ini bukan makhluk legenda.",
+      "Ada predator purba yang masih hidup di pulau Indonesia."
+    ],
+    "facts": [
+      "Komodo adalah kadal terbesar yang masih hidup dan berasal dari beberapa pulau di Nusa Tenggara Timur.",
+      "Habitat alaminya mencakup Komodo, Rinca, Gili Motang, Gili Dasami, dan sebagian wilayah Flores.",
+      "Komodo memiliki penciuman tajam yang dibantu organ vomeronasal dan lidah bercabang.",
+      "Mereka adalah predator dan pemakan bangkai yang dapat memangsa hewan besar.",
+      "Taman Nasional Komodo dibentuk untuk melindungi komodo beserta ekosistem pulau-pulaunya.",
+      "UNESCO menetapkan Taman Nasional Komodo sebagai Situs Warisan Dunia."
+    ],
+    "closing": "Satwa luar biasa ini hanya bisa bertahan jika habitatnya tetap terjaga.",
+    "sources": [
+      "https://whc.unesco.org/en/list/609/",
+      "https://www.iucnredlist.org/species/22884/123633039"
+    ]
+  },
+  {
+    "id": "krakatau-global-impact",
+    "title": "Suara Letusan yang Menyeberangi Samudra",
+    "category": "Tragedi alam",
+    "kind": "fakta sejarah",
+    "hooks": [
+      "Letusan ini terdengar hingga sangat jauh.",
+      "Krakatau mengguncang lebih dari satu wilayah.",
+      "Satu letusan mengubah langit di berbagai belahan dunia."
+    ],
+    "facts": [
+      "Krakatau berada di Selat Sunda, di antara Jawa dan Sumatra.",
+      "Rangkaian letusan besar terjadi pada 1883 dan menghasilkan gelombang tekanan atmosfer yang tercatat di berbagai tempat.",
+      "Letusan tersebut memicu tsunami yang menghantam pesisir sekitar Selat Sunda.",
+      "Abu dan aerosol vulkanik tersebar ke atmosfer dan memengaruhi warna langit serta suhu rata-rata global untuk sementara.",
+      "Setelah rangkaian letusan itu, aktivitas vulkanik berlanjut di kawasan tersebut.",
+      "Anak Krakatau kemudian tumbuh sebagai gunung api baru di kaldera kawasan Krakatau."
+    ],
+    "closing": "Krakatau mengingatkan kita bahwa proses alam bisa melampaui batas peta.",
+    "sources": [
+      "https://volcano.si.edu/volcano.cfm?vn=262000",
+      "https://www.britannica.com/place/Krakatau-volcano-Indonesia"
+    ]
+  },
+  {
+    "id": "kelimutu-changing-lakes",
+    "title": "Tiga Danau yang Bisa Berganti Warna",
+    "category": "Misteri dan fakta unik",
+    "kind": "fakta alam dan budaya",
+    "hooks": [
+      "Tiga danau ini bisa berubah warna.",
+      "Warna danau di gunung ini tidak selalu sama.",
+      "Fenomena alam ini punya penjelasan geologi."
+    ],
+    "facts": [
+      "Danau Kelimutu berada di puncak Gunung Kelimutu, Pulau Flores, Nusa Tenggara Timur.",
+      "Kawasan ini memiliki tiga danau kawah yang dikenal dengan nama Tiwu Ata Mbupu, Tiwu Nuwa Muri Koo Fai, dan Tiwu Ata Polo.",
+      "Warna air danau dapat berubah dari waktu ke waktu.",
+      "Perubahan tersebut berkaitan dengan proses geokimia, kondisi fluida, serta interaksi gas dan mineral di lingkungan vulkanik.",
+      "Masyarakat setempat juga memiliki tradisi dan kisah budaya yang berkaitan dengan ketiga danau.",
+      "Penjelasan ilmiah tentang perubahan warna perlu dibedakan dari kepercayaan dan cerita tradisional."
+    ],
+    "closing": "Di Kelimutu, fenomena geologi dan warisan budaya hadir berdampingan.",
+    "sources": [
+      "https://www.britannica.com/place/Mount-Kelimutu",
+      "https://www.indonesia.travel/"
+    ]
+  },
+  {
+    "id": "toba-supervolcano",
+    "title": "Danau Terbesar Ini Menyimpan Kaldera Purba",
+    "category": "Misteri dan fakta unik",
+    "kind": "fakta geologi",
+    "hooks": [
+      "Danau ini sebenarnya bekas letusan raksasa.",
+      "Pemandangan tenang ini menyimpan sejarah geologi besar.",
+      "Pulau di tengah danau ini berada di kaldera purba."
+    ],
+    "facts": [
+      "Danau Toba berada di Sumatra Utara dan terbentuk dalam sistem vulkanik besar.",
+      "Cekungan Danau Toba merupakan kaldera yang terbentuk melalui beberapa episode letusan besar.",
+      "Letusan besar terakhir yang membentuk kaldera terjadi sekitar puluhan ribu tahun lalu.",
+      "Pulau Samosir berada di bagian tengah danau dan berkaitan dengan pengangkatan kembali dasar kaldera.",
+      "Kawasan Toba menyimpan bentang alam vulkanik sekaligus sejarah budaya masyarakat Batak.",
+      "Besarnya dampak letusan Toba terhadap populasi manusia purba masih menjadi bahan penelitian dan diskusi ilmiah."
+    ],
+    "closing": "Danau yang terlihat damai ini adalah jendela menuju sejarah bumi yang sangat panjang.",
+    "sources": [
+      "https://www.unesco.org/en/iggp/geoparks/toba-caldera",
+      "https://volcano.si.edu/volcano.cfm?vn=261090"
+    ]
+  }
+]
